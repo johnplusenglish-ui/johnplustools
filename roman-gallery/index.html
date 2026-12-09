@@ -43,6 +43,7 @@
   --moon:#9db8ea;
   --brass:#c9ab6e;
   --bay:clamp(280px,25vw,380px);
+  --panel:clamp(320px,29vw,410px);
   --hud:64px;
   --display:'Cinzel','Trajan Pro','Optima',serif;
   --text:'EB Garamond','Iowan Old Style','Palatino',Georgia,serif;
@@ -92,71 +93,90 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gate .count{margin-top:1.1em;font-size:14px;color:var(--dim);letter-spacing:.04em}
 
 /* ---------- a bay of the arcade ---------- */
-.bay{flex:none;width:var(--bay);height:100%;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:5.5vh 22px calc(var(--hud) + 14px);transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.bay.open{width:calc(var(--bay) + 90px)}
+/* --on is the lamp: 0 dark, 1 lit. Everything that reacts to light reads it. */
+.bay{--on:0;--d:calc(var(--k,0)*150ms);--strike:ease;
+  flex:none;width:var(--bay);height:100%;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  padding:5.5vh 22px calc(var(--hud) + 14px);transition:width .55s cubic-bezier(.2,.7,.2,1),padding-right .55s cubic-bezier(.2,.7,.2,1)}
+.bay.lit,.bay.open{--on:1;--strike:linear(0,.8 7%,.2 14%,.9 24%,.5 31%,1 47%,1)}
+.bay.open{--d:0ms;width:calc(var(--bay) + var(--panel) + 14px);padding-right:calc(22px + var(--panel) + 14px)}
+/* one card selected: every other lamp goes out */
+.track.has-open .bay:not(.open){--on:0;--d:0ms;--strike:ease}
+.bay .niche img,.bay .dark,.bay .beam,.bay .key,.bay .spill,.bay .lamp::after,.bay .plaque,.bay .more{transition-delay:calc(var(--d)*var(--on))}
 /* slim engaged column between bays */
 .bay::before{content:"";position:absolute;right:-4px;top:5.5vh;bottom:22%;width:8px;z-index:0;
   background:linear-gradient(90deg,#070a12,#222e4a 45%,#33426a 55%,#0b101c);opacity:.75}
 
-.niche{position:relative;flex:1 1 auto;min-height:150px;width:100%;max-width:min(330px,calc((94.5vh - 265px)*.7));border-radius:999px 999px 0 0;overflow:hidden;
+/* the picture light above each arch */
+.lamp{position:absolute;top:calc(5.5vh - 21px);left:calc(22px + (100% - 44px)/2);width:38px;height:6px;margin-left:-19px;border-radius:1px 1px 3px 3px;pointer-events:none;
+  background:linear-gradient(180deg,#26324c,#0b101c);box-shadow:0 0 0 1px rgba(120,145,200,.16)}
+.bay.open .lamp{left:calc(22px + (var(--bay) - 44px)/2)}
+.lamp::after{content:"";position:absolute;left:50%;top:5px;width:150px;height:54px;margin-left:-75px;opacity:var(--on);
+  background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(228,238,255,.95),rgba(170,200,255,.28) 32%,rgba(170,200,255,0) 70%);
+  transition:opacity .95s;transition-timing-function:ease;transition-timing-function:var(--strike)}
+/* light that lands on the wall and pools on the floor */
+.spill{position:absolute;left:-14%;right:-14%;top:0;bottom:0;z-index:-1;pointer-events:none;opacity:var(--on);transition:opacity 1.5s ease;
+  background:
+    radial-gradient(ellipse 44% 7% at 50% 82%,rgba(160,192,255,.26),rgba(160,192,255,0) 72%),
+    radial-gradient(ellipse 52% 44% at 50% 33%,rgba(104,146,236,.2),rgba(104,146,236,0) 72%)}
+.bay.open .spill{right:calc(var(--panel) - 6%)}
+
+.niche{position:relative;isolation:isolate;flex:1 1 auto;min-height:150px;width:100%;max-width:min(330px,calc((94.5vh - 265px)*.7));border-radius:999px 999px 0 0;overflow:hidden;
   background:radial-gradient(ellipse at 50% 18%,#18243c 0,#0a101d 55%,#05070d 100%);
-  box-shadow:0 0 0 1px rgba(120,145,200,.22),0 0 0 7px #0a0f1b,0 0 0 8px rgba(120,145,200,.16),0 30px 60px rgba(0,0,0,.6);
-  transition:flex-basis .5s,filter .9s}
+  box-shadow:0 0 0 1px rgba(120,145,200,.2),0 0 0 7px #0a0f1b,0 0 0 8px rgba(120,145,200,.14),0 30px 60px rgba(0,0,0,.6);
+  transition:box-shadow 1.3s ease}
+.bay.lit .niche,.bay.open .niche{box-shadow:0 0 0 1px rgba(186,208,255,.6),0 0 0 7px #0d1526,0 0 0 8px rgba(160,186,245,.36),0 0 60px rgba(110,152,255,.2),0 30px 60px rgba(0,0,0,.6)}
+.track.has-open .bay:not(.open) .niche{box-shadow:0 0 0 1px rgba(120,145,200,.12),0 0 0 7px #080c16,0 0 0 8px rgba(120,145,200,.08),0 30px 60px rgba(0,0,0,.6)}
 .niche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;
-  transform:scale(1.02);transition:transform 1.6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
-.niche .beam{position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;opacity:0;transition:opacity 1.3s ease;
-  background:radial-gradient(ellipse 62% 100% at 50% 0,rgba(196,216,255,.36),rgba(196,216,255,0) 72%)}
-.niche .dark{position:absolute;inset:0;pointer-events:none;background:#03050a;opacity:.72;transition:opacity 1.3s ease}
-.bay.lit .niche img{transform:scale(1.06);transition-delay:calc(var(--k,0)*150ms)}
-.bay.open .niche .beam,.bay.open .niche .dark{transition-duration:.6s}
-.bay.open .niche .beam{opacity:1}
-.bay.open .niche .dark{opacity:0}
-.bay.lit .niche .beam{opacity:1;transition-delay:calc(var(--k,0)*150ms)}
-.bay.lit .niche .dark{opacity:0;transition-delay:calc(var(--k,0)*150ms)}
+  transform:scale(calc(1.015 + .035*var(--on)));transition:transform 1.8s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+/* warm key light on the marble, so a lit bust turns ivory against the cold room */
+.niche .key{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:var(--on);
+  background:radial-gradient(ellipse 80% 50% at 50% 31%,rgba(255,240,212,.95),rgba(255,240,212,.3) 58%,rgba(255,240,212,0) 82%);
+  transition:opacity .95s;transition-timing-function:ease;transition-timing-function:var(--strike)}
+/* the beam itself, hanging in the dust */
+.niche .beam{position:absolute;left:0;right:0;top:0;height:84%;pointer-events:none;mix-blend-mode:screen;opacity:var(--on);
+  background:
+    radial-gradient(ellipse 34% 7% at 50% 0,rgba(236,243,255,.95),rgba(236,243,255,0) 100%),
+    conic-gradient(from 157deg at 50% -9%,rgba(190,214,255,0) 0deg,rgba(190,214,255,.4) 23deg,rgba(190,214,255,0) 46deg,rgba(190,214,255,0) 360deg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);
+  transition:opacity .95s;transition-timing-function:ease;transition-timing-function:var(--strike)}
+/* the dark: a bust with its lamp off is a blue silhouette, not a black hole */
+.niche .dark{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#02040a,#050a18);opacity:calc(.8 - .8*var(--on));
+  transition:opacity .95s;transition-timing-function:ease;transition-timing-function:var(--strike)}
+.track.has-open .bay:not(.open) .niche .dark{opacity:.88}
 .niche::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,7,13,0) 55%,rgba(5,7,13,.75) 100%),radial-gradient(ellipse at 50% 30%,transparent 45%,rgba(4,6,12,.7) 100%)}
-.bay.open .niche{flex:0 0 33vh;min-height:170px;width:auto;max-width:none;aspect-ratio:.718}
-/* opened: the niche narrows to the bust's own shape, so the whole bust stays in view, only smaller */
-.bay.open .niche img,.bay.open.lit .niche img{height:auto;bottom:auto;transform:none}
-/* one card selected: every other bust goes dark */
-.track.has-open .bay:not(.open) .niche .dark{opacity:.82;transition-delay:0s}
-.track.has-open .bay:not(.open) .niche .beam{opacity:0;transition-delay:0s}
-.track.has-open .bay:not(.open) .niche img{transform:scale(1.02);transition-delay:0s}
-.track.has-open .bay:not(.open) .plaque{opacity:.3;transition-delay:0s}
-.track.has-open .bay:not(.open) .more{opacity:.4}
-.track.has-open .bay:not(.open) .more:hover,.track.has-open .bay:not(.open) .more:focus-visible{opacity:1}
-.bay.open .plaque .epithet{display:none}
+  background:linear-gradient(180deg,rgba(5,7,13,0) 58%,rgba(5,7,13,.7) 100%),radial-gradient(ellipse at 50% 30%,transparent 50%,rgba(4,6,12,.62) 100%)}
 .bay.noimg .niche img{display:none}
 .bay.noimg .niche::before{content:attr(data-num);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:54px;letter-spacing:.08em;color:rgba(157,184,234,.18)}
 
 /* brass plaque */
-.plaque{flex:none;width:100%;text-align:center;padding:16px 4px 0;position:relative;opacity:.42;transition:opacity 1.3s ease}
-.bay.lit .plaque,.bay.open .plaque{opacity:1;transition-delay:calc(var(--k,0)*150ms)}
+.plaque{flex:none;width:100%;text-align:center;padding:16px 4px 0;position:relative;opacity:calc(.34 + .66*var(--on));transition:opacity 1.2s ease}
+.track.has-open .bay:not(.open) .plaque{opacity:.24}
 .plaque .num{font-family:var(--display);font-size:11.5px;letter-spacing:.34em;color:var(--brass)}
-.plaque h3{font-family:var(--display);font-weight:600;color:var(--marble);font-size:clamp(18px,1.55vw,22px);letter-spacing:.07em;line-height:1.15;margin:.3em 0 .25em;text-wrap:balance}
+.plaque h3{font-family:var(--display);font-weight:600;color:var(--marble);font-size:clamp(18px,1.55vw,22px);letter-spacing:.07em;line-height:1.15;margin:.3em 0 .25em;text-wrap:balance;text-shadow:0 0 26px rgba(157,184,234,.4)}
 .plaque .reign{font-family:var(--display);font-size:12.5px;letter-spacing:.14em;color:var(--moon)}
 .plaque .epithet{font-size:15.5px;line-height:1.3;color:var(--mist);margin:.45em auto 0;max-width:19em;min-height:2.6em;text-wrap:balance}
 
-/* the dropdown */
-.more{flex:none;margin-top:8px;opacity:.55;display:inline-flex;align-items:center;gap:.6em;padding:9px 18px;font-family:var(--display);font-size:11.5px;letter-spacing:.26em;color:var(--mist);border:1px solid rgba(157,184,234,.22);border-radius:2px;background:rgba(12,18,32,.6);transition:border-color .25s,color .25s,background .25s,opacity 1.3s}
-.more:hover,.more:focus-visible{border-color:var(--brass);color:var(--marble);outline:none}
+/* the details button, and the wall text it opens beside the bust */
+.more{flex:none;margin-top:8px;opacity:calc(.5 + .5*var(--on));display:inline-flex;align-items:center;gap:.6em;padding:9px 18px;font-family:var(--display);font-size:11.5px;letter-spacing:.26em;color:var(--mist);border:1px solid rgba(157,184,234,.22);border-radius:2px;background:rgba(12,18,32,.6);transition:border-color .25s,color .25s,background .25s,opacity 1.2s}
+.more:hover,.more:focus-visible{border-color:var(--brass);color:var(--marble);outline:none;opacity:1}
 .more i{display:inline-block;transition:transform .35s;font-size:10px;color:var(--brass)}
-.bay.open .more i{transform:rotate(180deg)}
-.bay.lit .more,.bay.open .more,.more:hover,.more:focus-visible{opacity:1}
+.bay.open .more i{transform:rotate(-90deg)}
 .bay.open .more{background:rgba(201,171,110,.1);border-color:rgba(201,171,110,.55)}
-.drop{flex:none;width:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1);min-height:0}
-.bay.open .drop{grid-template-rows:1fr}
-.drop-in{min-height:0;overflow:hidden}
-.scroll{max-height:max(160px,calc(61.5vh - 245px));overflow-y:auto;margin-top:12px;padding:16px 16px 18px;text-align:left;cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;
-  background:linear-gradient(180deg,rgba(16,24,42,.92),rgba(8,12,22,.94));border:1px solid rgba(157,184,234,.16);border-top:1px solid rgba(201,171,110,.5);
-  scrollbar-width:thin;scrollbar-color:#33426a transparent;overscroll-behavior:contain}
+.drop{position:absolute;top:5.5vh;right:22px;width:var(--panel);bottom:calc(var(--hud) + 14px);display:flex;flex-direction:column;justify-content:flex-start;
+  opacity:0;visibility:hidden;transform:translate3d(-22px,0,0);pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.bay.open .drop{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .6s ease .28s,transform .7s cubic-bezier(.2,.7,.2,1) .28s,visibility 0s}
+.scroll{max-height:100%;overflow-y:auto;padding:20px 20px 22px;text-align:left;cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;
+  background:linear-gradient(180deg,rgba(17,26,46,.94),rgba(8,12,22,.96));border:1px solid rgba(157,184,234,.16);border-top:1px solid rgba(201,171,110,.55);
+  box-shadow:0 24px 60px rgba(0,0,0,.55);scrollbar-width:thin;scrollbar-color:#33426a transparent;overscroll-behavior:contain}
+.scroll .mhead{display:none}
 .scroll .latin{font-family:var(--display);font-size:11px;letter-spacing:.14em;line-height:1.5;color:var(--brass);margin:0 0 12px}
-.scroll dl{margin:0 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:15px}
+.scroll dl{margin:0 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:15.5px}
 .scroll dt{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;color:var(--dim);padding-top:3px}
 .scroll dd{margin:0;color:var(--marble)}
-.scroll .rise{margin:0 0 10px;font-size:16px;color:var(--mist);padding-top:10px;border-top:1px solid rgba(157,184,234,.12)}
+.scroll .rise{margin:0 0 10px;font-size:16.5px;color:var(--mist);padding-top:10px;border-top:1px solid rgba(157,184,234,.12)}
 .scroll ul{list-style:none;margin:0;padding:0}
-.scroll li{position:relative;padding:7px 0 7px 16px;font-size:16px;border-top:1px solid rgba(157,184,234,.08)}
+.scroll li{position:relative;padding:7px 0 7px 16px;font-size:16.5px;border-top:1px solid rgba(157,184,234,.08)}
 .scroll li::before{content:"";position:absolute;left:1px;top:16px;width:5px;height:5px;background:var(--brass);transform:rotate(45deg)}
 .scroll li b{color:var(--marble);font-weight:600}
 
@@ -166,9 +186,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .finis p{max-width:32em;margin:0 0 1em;font-size:18px}
 .finis button{align-self:flex-start;margin-top:.6em;font-family:var(--display);font-size:12px;letter-spacing:.28em;color:var(--brass);border-bottom:1px solid rgba(201,171,110,.5);padding-bottom:5px}
 
-/* ---------- torchlight and vignette ---------- */
+/* ---------- a soft vignette at the edges of the room ---------- */
 .torch{position:fixed;inset:0;pointer-events:none;z-index:5;
-  background:radial-gradient(circle 46vmax at var(--mx,50%) var(--my,38%),rgba(4,6,12,0) 0,rgba(4,6,12,.18) 45%,rgba(3,4,9,.62) 100%)}
+  background:radial-gradient(ellipse 80% 75% at 50% 42%,rgba(4,6,12,0) 58%,rgba(3,4,9,.5) 100%)}
 .motes{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.5}
 
 /* ---------- the guide rail ---------- */
@@ -194,15 +214,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   :root{--bay:78vw;--hud:56px}
   .now{width:128px}
   .step{display:none}
-  .bay.open{width:88vw}
+  /* phones have no room beside the bust, so the wall text rises over the plinth instead */
+  .bay.open{width:var(--bay);padding-right:22px}
+  .drop{top:auto;left:10px;right:10px;width:auto;height:42vh;transform:translate3d(0,18px,0);justify-content:flex-end}
+  .bay.open .spill{right:-14%}
+  .scroll{background:linear-gradient(180deg,#111a2e,#080c16)}
+  .scroll .mhead{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-family:var(--display);color:var(--marble);letter-spacing:.08em;font-size:15px}
+  .scroll .mhead span{color:var(--moon);font-size:11px;letter-spacing:.14em;margin-right:auto}
+  .scroll .mhead button{font-size:15px;color:var(--brass);padding:2px 6px}
   .entrance{width:100vw;padding:0 9vw 12vh}
   .gate{width:76vw}
-  .torch{background:radial-gradient(ellipse at 50% 40%,rgba(4,6,12,0) 30%,rgba(3,4,9,.5) 100%)}
 }
 @media (max-height:620px){
   .plaque .epithet{display:none}
-  .bay.open .niche{flex-basis:30vh;min-height:120px}
-  .scroll{max-height:max(130px,calc(64.5vh - 205px))}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
@@ -258,14 +282,16 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
     var label=(king?'King ':'Emperor ')+roman(num);
     var facts=r.facts.map(function(f){var k=f.indexOf(':');return '<li>'+(k>0&&k<40?'<b>'+esc(f.slice(0,k+1))+'</b>'+esc(f.slice(k+1)):esc(f))+'</li>'}).join('');
     html.push('<article class="bay" data-i="'+i+'" data-era="'+ei+'" data-n="'+(inRoom++)+'" data-who="'+esc(r.name)+'" data-when="'+esc(r.reign)+'">'+
-      '<div class="niche" data-num="'+roman(num)+'"><img src="img/'+r.id+'.webp" alt="Marble bust of '+esc(r.name)+', an artist\'s impression" decoding="async" draggable="false"><i class="beam"></i><i class="dark"></i></div>'+
+      '<i class="spill"></i><i class="lamp"></i>'+
+      '<div class="niche" data-num="'+roman(num)+'"><img src="img/'+r.id+'.webp" alt="Marble bust of '+esc(r.name)+', an artist\'s impression" decoding="async" draggable="false"><i class="key"></i><i class="beam"></i><i class="dark"></i></div>'+
       '<div class="plaque"><div class="num">'+label+'</div><h3>'+esc(r.name)+'</h3><div class="reign">'+esc(r.reign)+'</div><p class="epithet">'+esc(r.epithet)+'</p></div>'+
       '<button class="more" aria-expanded="false" aria-controls="d'+i+'">Details <i>▼</i></button>'+
-      '<div class="drop" id="d'+i+'"><div class="drop-in"><div class="scroll" tabindex="-1">'+
+      '<div class="drop" id="d'+i+'"><div class="scroll" tabindex="-1">'+
+        '<div class="mhead"><b>'+esc(r.name)+'</b><span>'+esc(r.reign)+'</span><button class="x" aria-label="Close details">✕</button></div>'+
         '<p class="latin">'+esc(r.latin)+'</p>'+
         '<dl><dt>Title</dt><dd>'+esc(r.title)+'</dd><dt>Born</dt><dd>'+esc(r.born)+'</dd><dt>Died</dt><dd>'+esc(r.died)+'</dd><dt>The end</dt><dd>'+esc(r.end)+'</dd></dl>'+
         '<p class="rise">'+esc(r.rise)+'</p><ul>'+facts+'</ul>'+
-      '</div></div></div></article>');
+      '</div></div></article>');
   });
   html.push('<section class="finis" data-who="The far wall" data-when="AD 192 and after"><h2>Finis</h2>'+
     '<p>On the last night of AD 192 a wrestler called Narcissus strangled Commodus in his bath. The Senate damned his memory before morning, and the line of adopted and inherited emperors that began with Nerva was over.</p>'+
@@ -334,6 +360,7 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
     moved=false;
     var mouse=e.pointerType==='mouse';
     if(mouse&&(e.button!==0||e.target.closest('.scroll,button,a')))return;
+    if(!mouse&&e.target.closest('.x'))return;
     drag={id:e.pointerId,x:e.clientX,s:pos,lx:e.clientX,lt:e.timeStamp,v:0};
     target=pos;
   });
@@ -457,7 +484,7 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
   }
   track.addEventListener('click',function(e){
     if(moved){moved=false;return}
-    var btn=e.target.closest('.more'),bay;
+    var btn=e.target.closest('.more,.x'),bay;
     if(btn){bay=btn.closest('.bay')}
     else if(e.target.closest('.niche,.plaque')){bay=e.target.closest('.bay')}
     if(!bay)return;
@@ -473,17 +500,6 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
       setTimeout(function(){measure();goTo(bay,{tau:320})},reduce?0:540);
     }
   });
-
-  /* ----- torchlight follows the pointer ----- */
-  var torch=document.getElementById('torch');
-  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var tx=0,ty=0,tq=false;
-    window.addEventListener('mousemove',function(e){
-      if(drag)return;
-      tx=e.clientX;ty=e.clientY;
-      if(!tq){tq=true;requestAnimationFrame(function(){tq=false;torch.style.setProperty('--mx',tx+'px');torch.style.setProperty('--my',ty+'px')})}
-    },{passive:true});
-  }
 
   /* ----- dust in the lamplight ----- */
   (function(){
