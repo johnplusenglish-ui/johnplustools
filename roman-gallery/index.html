@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- jpt:gate -->
+<script>(function(){
+  var ok=false;try{ok=localStorage.getItem('jpt_gate_ok')==='1'}catch(e){}
+  if(ok)return;
+  document.documentElement.style.visibility='hidden';
+  var HASH='7c229dcbe1a9abfa9292b1fdd8910b1a16edfbdffcb59c19a218fdbde9c253c9';
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+  function check(pw){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw)).then(function(buf){return hex(buf)===HASH});
+  }
+  function ask(){
+    var pw;try{pw=prompt('Password required')}catch(e){return}
+    if(pw===null)return;
+    check(pw).then(function(match){
+      if(match){try{localStorage.setItem('jpt_gate_ok','1')}catch(e){}document.documentElement.style.visibility=''}
+      else{alert('Incorrect password.');ask()}
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ask)}else{ask()}
+})();</script>
+<!-- /jpt:gate -->
+<title>The Hall of Kings and Caesars · Rome by night</title>
+<meta name="description" content="A night walk through a gallery of the kings of Rome and its emperors as far as Commodus, 753 BC to AD 192.">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/Cinzel.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/EBGaramond.woff2) format('woff2')}
+
+:root{
+  --night:#04060c;
+  --wall-hi:#101a2e;
+  --wall-lo:#070b15;
+  --stone:#26324c;
+  --stone-hi:#3b4a6b;
+  --marble:#e9edf6;
+  --mist:#b9c4da;
+  --dim:#7c89a6;
+  --moon:#9db8ea;
+  --brass:#c9ab6e;
+  --bay:clamp(280px,25vw,380px);
+  --hud:64px;
+  --display:'Cinzel','Trajan Pro','Optima',serif;
+  --text:'EB Garamond','Iowan Old Style','Palatino',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--night);color:var(--mist);overflow:hidden}
+body{font-family:var(--text);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+em,i{font-style:normal}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* ---------- the hall ---------- */
+.hall{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 86px,rgba(140,165,220,.035) 86px 87px),
+    linear-gradient(180deg,#05070e 0,var(--wall-hi) 34%,var(--wall-lo) 78%)}
+.hall.dragging{cursor:grabbing}
+/* slow shafts of moonlight, drifting behind the arcade */
+.beams{position:absolute;top:0;bottom:22%;left:-1321px;width:calc(100% + 2642px);pointer-events:none;will-change:transform;
+  background:repeating-linear-gradient(100deg,transparent 0 900px,rgba(150,180,240,.055) 1100px,transparent 1300px)}
+/* the polished floor */
+.floor{position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;
+  background:linear-gradient(180deg,#0b1222 0,#05070e 34%,#020308 100%);
+  border-top:1px solid rgba(150,175,230,.14)}
+.track{position:relative;display:flex;height:100%;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+
+/* ---------- entrance wall ---------- */
+.entrance{flex:none;width:min(100vw,1100px);height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 8vw 12vh;position:relative;z-index:2}
+.entrance .spqr{font-family:var(--display);letter-spacing:.6em;font-size:13px;color:var(--brass)}
+.entrance h1{font-family:var(--display);font-weight:500;color:var(--marble);font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:.04em;margin:.35em 0 .3em;text-shadow:0 0 60px rgba(157,184,234,.25)}
+.entrance h1 span{display:block;color:var(--moon);font-size:.42em;letter-spacing:.22em;margin-top:.7em}
+.entrance p{max-width:34em;margin:0 0 1.6em;font-size:clamp(17px,1.5vw,21px);color:#d3dbec}
+.entrance .walk{font-family:var(--display);letter-spacing:.3em;font-size:12px;color:var(--mist);display:flex;align-items:center;gap:1.2em}
+.entrance .walk b{display:block;width:90px;height:1px;background:linear-gradient(90deg,var(--brass),transparent);position:relative;overflow:hidden}
+.entrance .walk b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translateX(-100%);animation:glint 3.2s ease-in-out infinite}
+@keyframes glint{60%,100%{transform:translateX(100%)}}
+
+/* ---------- room thresholds ---------- */
+.gate{flex:none;width:clamp(250px,22vw,330px);height:100%;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 34px calc(22vh + 10px) 40px}
+.gate::before{content:"";position:absolute;left:8px;top:0;bottom:22%;width:22px;
+  background:linear-gradient(90deg,#05070d,#1c2740 35%,#2c3a5c 50%,#141d32 75%,#05070d);
+  box-shadow:0 0 30px rgba(0,0,0,.8)}
+.gate::after{content:"";position:absolute;left:0;bottom:22%;width:38px;height:16px;background:linear-gradient(180deg,#2c3a5c,#0c1220);border-radius:2px 2px 0 0}
+.gate .room{font-family:var(--display);font-size:12px;letter-spacing:.42em;color:var(--brass)}
+.gate h2{font-family:var(--display);font-weight:500;color:var(--marble);font-size:clamp(24px,2.3vw,33px);line-height:1.12;letter-spacing:.05em;margin:.5em 0 .35em}
+.gate .span{font-family:var(--display);font-size:13px;letter-spacing:.16em;color:var(--moon)}
+.gate p{margin:1em 0 0;font-size:16.5px;color:var(--mist)}
+.gate .count{margin-top:1.1em;font-size:14px;color:var(--dim);letter-spacing:.04em}
+
+/* ---------- a bay of the arcade ---------- */
+.bay{flex:none;width:var(--bay);height:100%;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:5.5vh 22px calc(var(--hud) + 14px);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bay.open{width:calc(var(--bay) + 90px)}
+/* slim engaged column between bays */
+.bay::before{content:"";position:absolute;right:-4px;top:5.5vh;bottom:22%;width:8px;z-index:0;
+  background:linear-gradient(90deg,#070a12,#222e4a 45%,#33426a 55%,#0b101c);opacity:.75}
+
+.niche{position:relative;flex:1 1 auto;min-height:150px;width:100%;max-width:330px;border-radius:999px 999px 0 0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 18%,#18243c 0,#0a101d 55%,#05070d 100%);
+  box-shadow:0 0 0 1px rgba(120,145,200,.22),0 0 0 7px #0a0f1b,0 0 0 8px rgba(120,145,200,.16),0 30px 60px rgba(0,0,0,.6);
+  transition:flex-basis .5s,filter .9s}
+.niche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;
+  transform:scale(1.02);transition:transform 1.6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.niche .beam{position:absolute;left:0;right:0;top:0;height:60%;pointer-events:none;opacity:0;transition:opacity 1.3s ease;
+  background:radial-gradient(ellipse 62% 100% at 50% 0,rgba(196,216,255,.36),rgba(196,216,255,0) 72%)}
+.niche .dark{position:absolute;inset:0;pointer-events:none;background:#03050a;opacity:.72;transition:opacity 1.3s ease}
+.bay.lit .niche img{transform:scale(1.06);transition-delay:calc(var(--k,0)*150ms)}
+.bay.open .niche .beam,.bay.open .niche .dark{transition-duration:.6s}
+.bay.open .niche .beam{opacity:1}
+.bay.open .niche .dark{opacity:0}
+.bay.lit .niche .beam{opacity:1;transition-delay:calc(var(--k,0)*150ms)}
+.bay.lit .niche .dark{opacity:0;transition-delay:calc(var(--k,0)*150ms)}
+.niche::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,7,13,0) 55%,rgba(5,7,13,.75) 100%),radial-gradient(ellipse at 50% 30%,transparent 45%,rgba(4,6,12,.7) 100%)}
+.bay.open .niche{flex:0 0 28vh;min-height:150px}
+.bay.open .niche img,.bay.open.lit .niche img{object-position:50% 16%;transform:scale(1.02)}
+.bay.open .plaque .epithet{display:none}
+.bay.noimg .niche img{display:none}
+.bay.noimg .niche::before{content:attr(data-num);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:54px;letter-spacing:.08em;color:rgba(157,184,234,.18)}
+
+/* brass plaque */
+.plaque{flex:none;width:100%;text-align:center;padding:16px 4px 0;position:relative;opacity:.42;transition:opacity 1.3s ease}
+.bay.lit .plaque,.bay.open .plaque{opacity:1;transition-delay:calc(var(--k,0)*150ms)}
+.plaque .num{font-family:var(--display);font-size:11.5px;letter-spacing:.34em;color:var(--brass)}
+.plaque h3{font-family:var(--display);font-weight:600;color:var(--marble);font-size:clamp(18px,1.55vw,22px);letter-spacing:.07em;line-height:1.15;margin:.3em 0 .25em;text-wrap:balance}
+.plaque .reign{font-family:var(--display);font-size:12.5px;letter-spacing:.14em;color:var(--moon)}
+.plaque .epithet{font-size:15.5px;line-height:1.3;color:var(--mist);margin:.45em auto 0;max-width:19em;min-height:2.6em;text-wrap:balance}
+
+/* the dropdown */
+.more{flex:none;margin-top:8px;opacity:.55;display:inline-flex;align-items:center;gap:.6em;padding:9px 18px;font-family:var(--display);font-size:11.5px;letter-spacing:.26em;color:var(--mist);border:1px solid rgba(157,184,234,.22);border-radius:2px;background:rgba(12,18,32,.6);transition:border-color .25s,color .25s,background .25s,opacity 1.3s}
+.more:hover,.more:focus-visible{border-color:var(--brass);color:var(--marble);outline:none}
+.more i{display:inline-block;transition:transform .35s;font-size:10px;color:var(--brass)}
+.bay.open .more i{transform:rotate(180deg)}
+.bay.lit .more,.bay.open .more,.more:hover,.more:focus-visible{opacity:1}
+.bay.open .more{background:rgba(201,171,110,.1);border-color:rgba(201,171,110,.55)}
+.drop{flex:none;width:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1);min-height:0}
+.bay.open .drop{grid-template-rows:1fr}
+.drop-in{min-height:0;overflow:hidden}
+.scroll{max-height:max(170px,calc(66.5vh - 250px));overflow-y:auto;margin-top:12px;padding:16px 16px 18px;text-align:left;cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;
+  background:linear-gradient(180deg,rgba(16,24,42,.92),rgba(8,12,22,.94));border:1px solid rgba(157,184,234,.16);border-top:1px solid rgba(201,171,110,.5);
+  scrollbar-width:thin;scrollbar-color:#33426a transparent;overscroll-behavior:contain}
+.scroll .latin{font-family:var(--display);font-size:11px;letter-spacing:.14em;line-height:1.5;color:var(--brass);margin:0 0 12px}
+.scroll dl{margin:0 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:15px}
+.scroll dt{font-family:var(--display);font-size:10.5px;letter-spacing:.16em;color:var(--dim);padding-top:3px}
+.scroll dd{margin:0;color:var(--marble)}
+.scroll .rise{margin:0 0 10px;font-size:16px;color:var(--mist);padding-top:10px;border-top:1px solid rgba(157,184,234,.12)}
+.scroll ul{list-style:none;margin:0;padding:0}
+.scroll li{position:relative;padding:7px 0 7px 16px;font-size:16px;border-top:1px solid rgba(157,184,234,.08)}
+.scroll li::before{content:"";position:absolute;left:1px;top:16px;width:5px;height:5px;background:var(--brass);transform:rotate(45deg)}
+.scroll li b{color:var(--marble);font-weight:600}
+
+/* ---------- the far wall ---------- */
+.finis{flex:none;width:min(92vw,760px);height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 7vw 14vh;position:relative;z-index:2}
+.finis h2{font-family:var(--display);font-weight:500;color:var(--marble);font-size:clamp(34px,4.6vw,64px);letter-spacing:.16em;margin:0 0 .4em}
+.finis p{max-width:32em;margin:0 0 1em;font-size:18px}
+.finis button{align-self:flex-start;margin-top:.6em;font-family:var(--display);font-size:12px;letter-spacing:.28em;color:var(--brass);border-bottom:1px solid rgba(201,171,110,.5);padding-bottom:5px}
+
+/* ---------- torchlight and vignette ---------- */
+.torch{position:fixed;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(circle 46vmax at var(--mx,50%) var(--my,38%),rgba(4,6,12,0) 0,rgba(4,6,12,.18) 45%,rgba(3,4,9,.62) 100%)}
+.motes{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.5}
+
+/* ---------- the guide rail ---------- */
+.hud{position:fixed;left:0;right:0;bottom:0;height:var(--hud);z-index:10;display:flex;align-items:center;gap:22px;padding:0 max(22px,env(safe-area-inset-left)) 0;
+  background:linear-gradient(180deg,rgba(3,4,9,0),rgba(3,4,9,.92) 45%)}
+.now{flex:none;width:210px;min-width:0}
+.now .who{font-family:var(--display);font-size:13px;letter-spacing:.1em;color:var(--marble);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .when{font-family:var(--display);font-size:10.5px;letter-spacing:.18em;color:var(--brass);margin-top:2px;white-space:nowrap}
+.rail{flex:1;min-width:0;display:flex;gap:3px;height:34px;align-items:center;position:relative}
+.rail button{height:100%;min-width:0;position:relative;display:block}
+.rail button::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(157,184,234,.2);transition:background .3s,height .3s,margin .3s}
+.rail button:hover::before{background:rgba(157,184,234,.55)}
+.rail button.on::before{background:var(--brass);height:3px;margin-top:-1.5px}
+.rail button span{position:absolute;left:0;bottom:calc(100% + 2px);white-space:nowrap;font-family:var(--display);font-size:10.5px;letter-spacing:.16em;color:var(--marble);background:#0b1120;border:1px solid rgba(157,184,234,.2);padding:5px 9px;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:2}
+.rail button:hover span,.rail button:focus-visible span{opacity:1;transform:none}
+.rail button:nth-last-child(-n+5) span{left:auto;right:0}
+.rail .pin{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--marble);transform:rotate(45deg);will-change:transform;box-shadow:0 0 14px rgba(157,184,234,.9);pointer-events:none;left:0}
+.step{flex:none;display:flex;gap:6px}
+.step button{width:38px;height:38px;border:1px solid rgba(157,184,234,.22);color:var(--mist);font-size:15px;border-radius:2px;transition:border-color .25s,color .25s}
+.step button:hover,.step button:focus-visible{border-color:var(--brass);color:var(--marble);outline:none}
+
+@media (max-width:720px){
+  :root{--bay:78vw;--hud:56px}
+  .now{width:128px}
+  .step{display:none}
+  .bay.open{width:88vw}
+  .entrance{width:100vw;padding:0 9vw 12vh}
+  .gate{width:76vw}
+  .torch{background:radial-gradient(ellipse at 50% 40%,rgba(4,6,12,0) 30%,rgba(3,4,9,.5) 100%)}
+}
+@media (max-height:620px){
+  .plaque .epithet{display:none}
+  .bay.open .niche{flex-basis:20vh;min-height:90px}
+  .scroll{max-height:max(150px,calc(74vh - 215px))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .motes{display:none}
+}
+</style>
+</head>
+<body>
+<div class="hall" id="hall" tabindex="0" aria-label="Gallery hall. Scroll to walk from left to right.">
+  <div class="beams" id="beams"></div>
+  <div class="floor"></div>
+  <div class="track" id="track"></div>
+</div>
+<canvas class="motes" id="motes" aria-hidden="true"></canvas>
+<div class="torch" id="torch" aria-hidden="true"></div>
+<nav class="hud" aria-label="Rooms">
+  <div class="now"><div class="who" id="who">The entrance</div><div class="when" id="when">753 BC to AD 192</div></div>
+  <div class="rail" id="rail"><i class="pin" id="pin"></i></div>
+  <div class="step"><button id="prev" aria-label="Previous ruler">←</button><button id="next" aria-label="Next ruler">→</button></div>
+</nav>
+
+<script>
+var RULERS=[{"id":"romulus","name":"Romulus","latin":"Romulus","title":"King of Rome","era":"The Seven Kings","reign":"753 to 716 BC","born":"Traditionally c. 771 BC, Alba Longa","died":"Traditionally 716 BC, Rome, aged about 55","end":"Vanished in a storm, possibly murdered","epithet":"Legendary founder of Rome and its first king.","rise":"According to Livy, Romulus killed his twin Remus in a quarrel over where to found the city, and was then acclaimed ruler of the new settlement on the Palatine Hill. The sources claim he was the son of Mars and a Vestal Virgin.","facts":["Founding: Tradition fixes the founding of Rome on 21 April 753 BC. Romulus is said to have marked the sacred boundary, the pomerium, with a plough.","Asylum: He supposedly offered refuge on the Capitoline to outlaws and runaways to fill the new city with men.","Sabine women: According to Livy, he tricked the neighbouring Sabines into a festival and seized their women. The war that followed ended when the women stepped between the armies.","Institutions: The sources credit him with creating the Senate of 100 men and dividing the people into three tribes and 30 curiae.","Army: He is said to have set up a legion of 3,000 foot soldiers and 300 horsemen, the Celeres, as his bodyguard.","Disappearance: Livy reports that he vanished during a thunderstorm on the Campus Martius and was later worshipped as the god Quirinus."]},{"id":"numa","name":"Numa Pompilius","latin":"Numa Pompilius","title":"King of Rome","era":"The Seven Kings","reign":"715 to 672 BC","born":"Traditionally c. 753 BC, Cures, Sabine territory","died":"Traditionally 672 BC, Rome, aged over 80","end":"Natural causes in old age","epithet":"The peaceful priest-king who gave Rome its religion and calendar.","rise":"After Romulus vanished, the Senate and people reportedly chose a respected Sabine, Numa, who had to be persuaded to accept. He was famed for his piety and justice, and he ruled in peace.","facts":["Religion: Numa is said to have founded the colleges of Pontiffs, Augurs and Flamines, and the order of the Vestal Virgins.","Calendar: Tradition credits him with adding January and February, which made the year 12 months long.","Temple of Janus: He supposedly closed the gates of the Temple of Janus, the sign of peace, and they stayed shut for his whole reign.","Egeria: Numa claimed to receive his laws from the nymph Egeria in a sacred grove, according to Livy and Plutarch.","Boundaries: He is said to have established the god Terminus and the yearly festival of boundary stones.","Legacy: The Romans later treated him as the founder of their religious law, though the scholars doubt any of it can be dated to one man."]},{"id":"tullus","name":"Tullus Hostilius","latin":"Tullus Hostilius","title":"King of Rome","era":"The Seven Kings","reign":"672 to 640 BC","born":"Unknown, traditionally Rome","died":"640 BC, Rome, aged unknown","end":"Killed by lightning or murdered","epithet":"The warlike king who destroyed Alba Longa and built the Curia.","rise":"Tullus was elected by the Senate after Numa's death. According to Livy, he was the grandson of a Latin warrior who had fought beside Romulus, and he wanted to restore Rome's military strength.","facts":["War with Alba: The sources claim the dispute with Alba Longa was settled by a duel between three Roman Horatii brothers and three Alban Curiatii brothers.","Horatius: The one surviving Horatius then killed his own sister for mourning an enemy, and was spared after an appeal to the people.","Destruction of Alba: After the Alban leader Mettius betrayed Rome at the battle of Fidenae, Tullus had him torn apart and razed Alba Longa.","Caelian Hill: He moved the Alban population to Rome and settled them on the Caelian Hill.","Curia Hostilia: He is credited with building the first Senate House, which stood in the Forum for centuries.","Death: Livy says he neglected the gods, fell ill, and was struck dead by lightning. Another tradition says Ancus Marcius burned him in his house."]},{"id":"ancus","name":"Ancus Marcius","latin":"Ancus Marcius","title":"King of Rome","era":"The Seven Kings","reign":"640 to 616 BC","born":"Unknown, traditionally Rome","died":"616 BC, Rome, aged unknown","end":"Natural causes while still king","epithet":"The builder king who gave Rome a bridge and a port.","rise":"Ancus was the grandson of Numa through his mother, which helped the Senate choose him after Tullus died. The sources claim he combined his grandfather's piety with his predecessor's fighting spirit.","facts":["Ostia: Tradition says he founded the port of Ostia at the mouth of the Tiber and set up salt works there.","Pons Sublicius: He is credited with the first bridge over the Tiber, a wooden structure built without any metal nails.","Janiculum: Ancus supposedly fortified the Janiculum Hill and linked it to the city by the new bridge.","Latin wars: He fought Latin towns such as Politorium and Ficana and moved their people to the Aventine Hill.","Carcer: According to Livy, he built a prison on the edge of the Forum, later known as the Tullianum.","Rites of war: The sources claim he introduced the fetial ritual for declaring war, copied from the Aequicoli."]},{"id":"priscus","name":"Tarquinius Priscus","latin":"Lucius Tarquinius Priscus","title":"King of Rome","era":"The Seven Kings","reign":"616 to 578 BC","born":"Traditionally c. 650 BC, Tarquinii, Etruria","died":"578 BC, Rome, aged about 70 to 80","end":"Murdered with an axe","epithet":"The first Etruscan king, who drained the Forum and began great temples.","rise":"According to Livy, he was born Lucumo, son of a Greek exile from Corinth, and moved to Rome with his wife Tanaquil. He became a friend of Ancus Marcius and, after Ancus died, he won the election by a clever speech to the people.","facts":["Etruscan style: He is said to have brought Etruscan symbols of power to Rome, such as the curule chair, the fasces and the purple toga.","Cloaca Maxima: Tradition credits him with draining the marshy Forum by a great stone sewer.","Circus Maximus: He supposedly laid out the racetrack in the valley between the Palatine and Aventine Hills.","Capitoline Temple: He vowed and began the great temple of Jupiter, and levelled the hilltop for it.","Wars: The sources claim he beat the Latins, Sabines and Etruscans and celebrated a triumph in 585 BC.","Murder: Two sons of Ancus Marcius had assassins strike him on the head with an axe. Tanaquil hid the death until Servius Tullius was secure."]},{"id":"servius","name":"Servius Tullius","latin":"Servius Tullius","title":"King of Rome","era":"The Seven Kings","reign":"578 to 534 BC","born":"Traditionally c. 620 BC, Corniculum or Rome","died":"534 BC, Rome, aged about 85","end":"Murdered by his son in law","epithet":"The reforming king who organised Rome's citizens and walls.","rise":"The sources claim he was born to an enslaved woman, Ocrisia, and grew up in the royal household. Tanaquil saw a ring of flame round his head as a boy. He married the king's daughter and, after the murder of Priscus, ruled first as regent and then as king.","facts":["Census: Servius is credited with the first Roman census, which listed citizens by wealth and fixed their duty to serve in the army.","Centuries: He divided the people into five property classes and 193 voting units called centuries, the base of the Comitia Centuriata.","Servian Wall: Tradition credits him with a defensive wall around the seven hills, though the surviving wall dates to the fourth century BC.","Temples: He supposedly built the Temple of Diana on the Aventine, which made Rome the head of the Latin League.","Freedmen: He gave freed slaves citizenship, which was unusual in the ancient world.","Murder: Tarquinius Superbus threw him down the Senate steps, and his daughter Tullia drove her carriage over his body, says Livy."]},{"id":"superbus","name":"Tarquinius Superbus","latin":"Lucius Tarquinius Superbus","title":"King of Rome","era":"The Seven Kings","reign":"534 to 509 BC","born":"Traditionally c. 580 BC, Rome","died":"495 BC, Cumae","end":"Overthrown and exiled","epithet":"The last king, whose tyranny led to the Roman Republic.","rise":"According to Livy, Tarquinius married Tullia and, with her, plotted against her father Servius Tullius. He seized the throne by force and ruled without senatorial approval, which earned him the name Superbus, meaning the Proud.","facts":["Tyranny: The sources claim he executed senators, ignored the Senate and surrounded himself with a guard of armed men.","Capitoline Temple: He completed the great Temple of Jupiter Optimus Maximus, paid for with the spoils of war and forced labour.","Gabii: Livy says he took the Latin city of Gabii by sending his son Sextus as a fake exile who gained the town's trust.","Lucretia: In c. 509 BC, Sextus Tarquinius assaulted the noblewoman Lucretia, who then took her own life, according to tradition.","Revolution: Lucius Junius Brutus led the Romans in driving the royal family out, and the first consuls were elected in 509 BC.","Last attempts: Tarquinius sought help from Lars Porsena of Clusium and the Latins, and died in exile at Cumae after the battle of Lake Regillus."]},{"id":"augustus","name":"Augustus","latin":"Imperator Caesar Divi Filius Augustus","title":"Emperor","era":"Julio-Claudian Dynasty","reign":"27 BC to AD 14","born":"23 September 63 BC, Rome","died":"19 August AD 14, Nola, aged 75","end":"Natural causes, died at Nola","epithet":"Rome's first emperor, who ended civil war and founded the Principate.","rise":"Born Gaius Octavius, he was the great nephew and adopted heir of Julius Caesar, who was murdered in 44 BC. At 18 he raised an army, joined with Antony and Lepidus, and then defeated Antony at Actium in 31 BC.","facts":["Actium: On 2 September 31 BC, Octavian and Agrippa beat Antony and Cleopatra. Egypt became his personal province the next year.","The Settlement: In January 27 BC he gave back his powers to the Senate and was granted the name Augustus, along with control of the major provinces.","Army: He cut the army from about 60 legions to 28 and created the Praetorian Guard, a standing force in Italy.","Building: He claimed to have found Rome a city of brick and left it a city of marble. He built the Forum of Augustus and the Ara Pacis, and Agrippa built the first Pantheon.","Varus disaster: In AD 9, three legions under Varus were wiped out in the Teutoburg Forest, and Augustus is said to have cried out for his lost legions.","Family: He married Livia in 38 BC and exiled his daughter Julia in 2 BC. Tiberius, his stepson, was his final heir."]},{"id":"tiberius","name":"Tiberius","latin":"Tiberius Caesar Divi Augusti Filius Augustus","title":"Emperor","era":"Julio-Claudian Dynasty","reign":"AD 14 to 37","born":"16 November 42 BC, Rome","died":"16 March AD 37, Misenum, aged 77","end":"Natural causes, possibly smothered","epithet":"The gloomy, able emperor who retreated to Capri.","rise":"He was Livia's son by her first marriage and became Augustus's stepson. After the deaths of Augustus's grandsons, Tiberius was adopted in AD 4 and succeeded him in AD 14, aged 54.","facts":["Early career: He was a successful general in Pannonia and Germany, and won a great victory over the Pannonian revolt in AD 6 to 9.","Germanicus: His nephew and adopted son Germanicus died in Syria in AD 19, and rumours blamed Tiberius and the governor Piso.","Sejanus: The Praetorian prefect Sejanus gained great power, until Tiberius had him arrested and executed on 18 October AD 31.","Capri: From AD 26, Tiberius lived mainly on Capri, and Suetonius, writing later, claimed he indulged in scandalous cruelty there.","Treason trials: Charges of maiestas, or treason, spread under his rule and many senators were prosecuted.","Provinces: He kept taxes low and left a treasury of about 2,700 million sesterces. Pontius Pilate governed Judaea and Jesus was crucified during his reign."]},{"id":"caligula","name":"Caligula","latin":"Gaius Julius Caesar Augustus Germanicus","title":"Emperor","era":"Julio-Claudian Dynasty","reign":"AD 37 to 41","born":"31 August AD 12, Antium","died":"24 January AD 41, Rome, aged 28","end":"Murdered by Praetorian Guard officers","epithet":"The young emperor remembered for cruelty, extravagance and alleged madness.","rise":"Son of the popular general Germanicus, he was nicknamed Caligula, meaning Little Boots, by his father's soldiers. Tiberius named him co-heir, and the Senate and Praetorians acclaimed him on 18 March AD 37.","facts":["Good start: His first months were popular. He freed political prisoners, burned the treason records and paid the legacies Tiberius had held back.","Illness: In October AD 37, he fell gravely ill, and writers like Suetonius say his behaviour grew erratic after he recovered.","Bridge at Baiae: In AD 39, he had a bridge of ships built across the Bay of Naples, about three miles long, and rode across it in armour.","Germania: He led an odd campaign to the Rhine and the Channel in AD 39 to 40, and is said to have ordered soldiers to collect seashells.","Divine claims: The sources claim he demanded to be worshipped as a god and planned to place his statue in the Temple in Jerusalem.","Assassination: The Praetorian tribune Cassius Chaerea and others stabbed him in a passage on the Palatine. Claudius was found hiding behind a curtain and made emperor."]},{"id":"claudius","name":"Claudius","latin":"Tiberius Claudius Caesar Augustus Germanicus","title":"Emperor","era":"Julio-Claudian Dynasty","reign":"AD 41 to 54","born":"1 August 10 BC, Lugdunum (Lyon)","died":"13 October AD 54, Rome, aged 63","end":"Probably poisoned by his wife","epithet":"The scholarly emperor who conquered Britain.","rise":"Claudius was the lame, stammering uncle of Caligula, long kept out of public life. After Caligula's murder on 24 January AD 41, the Praetorian Guard found him and proclaimed him emperor.","facts":["Britain: In AD 43, Claudius sent four legions under Aulus Plautius to invade Britain, and he joined the army to enter Camulodunum (Colchester) in triumph.","Administration: He expanded the imperial civil service, run by freedmen such as Narcissus and Pallas, and extended citizenship to many provincials.","Building: He built the new harbour of Portus near Ostia, the Aqua Claudia and the Anio Novus aqueducts, and drained the Fucine Lake.","Messalina: His wife Messalina was executed in AD 48 after a scandalous plot, and he married his niece Agrippina in AD 49.","Scholar: He wrote histories of the Etruscans and Carthage and tried to add three new letters to the alphabet.","Death: Ancient writers claim Agrippina poisoned him with mushrooms, to make her son Nero emperor, though this cannot be proved."]},{"id":"nero","name":"Nero","latin":"Nero Claudius Caesar Augustus Germanicus","title":"Emperor","era":"Julio-Claudian Dynasty","reign":"AD 54 to 68","born":"15 December AD 37, Antium","died":"9 June AD 68, near Rome, aged 30","end":"Suicide after the Senate condemned him","epithet":"The last Julio-Claudian, famed for the Great Fire and his artistic ambitions.","rise":"Born Lucius Domitius Ahenobarbus, he was adopted by his great uncle Claudius in AD 50. Claudius died in AD 54 and the Praetorian Guard acclaimed Nero, aged 16, with the help of his mother Agrippina.","facts":["Early years: Under the guidance of Seneca and the prefect Burrus, the first five years were seen as a model of good government.","Family murders: He had his stepbrother Britannicus poisoned in AD 55, his mother Agrippina killed in AD 59, and his wife Octavia executed in AD 62.","Boudica: In AD 60 or 61, the Iceni queen Boudica rose in revolt, destroyed Colchester, London and St Albans, and was crushed by Suetonius Paulinus.","Great Fire: A fire burned for six days from 18 July AD 64 and destroyed much of Rome. Nero blamed the Christians, and many were executed.","Golden House: He built the Domus Aurea, a vast palace with an artificial lake, and a colossal statue of himself stood nearby.","Fall: Revolts by Vindex in Gaul and Galba in Spain in AD 68 led the Senate to declare Nero a public enemy. He killed himself with help from a secretary."]},{"id":"galba","name":"Galba","latin":"Servius Sulpicius Galba Caesar Augustus","title":"Emperor","era":"Year of the Four Emperors","reign":"AD 68 to 69","born":"24 December 3 BC, near Terracina","died":"15 January AD 69, Rome, aged 70","end":"Murdered by the Praetorian Guard","epithet":"The elderly governor who briefly ruled after Nero's fall.","rise":"Galba was governor of Hispania Tarraconensis when Vindex revolted in Gaul. He accepted the call to lead the revolt in April AD 68, and the Senate recognised him after Nero's death in June. He was the first emperor from outside the Julio-Claudian family.","facts":["Noble family: He came from an old patrician line and had served Augustus, Tiberius and Claudius in a long career.","Secret of empire: Tacitus wrote that Galba's rise showed that an emperor could be made elsewhere than in Rome, by an army in the provinces.","Parsimony: He refused to pay the Praetorians the bonus promised in his name, and he executed many of Nero's supporters.","Rhine mutiny: On 1 January AD 69, the legions in Upper Germany refused to swear loyalty to him and acclaimed Vitellius.","Heir: Galba adopted the young senator Piso on 10 January AD 69, which angered his early backer Otho, who had hoped to be chosen.","Murder: On 15 January AD 69, the Praetorians proclaimed Otho and cut Galba down in the Forum near the Lacus Curtius. He had ruled for about seven months."]},{"id":"otho","name":"Otho","latin":"Marcus Salvius Otho Caesar Augustus","title":"Emperor","era":"Year of the Four Emperors","reign":"AD 69","born":"28 April AD 32, Ferentium","died":"16 April AD 69, Brixellum, aged 36","end":"Suicide after military defeat","epithet":"The short reigning emperor who died rather than prolong a civil war.","rise":"Otho was a former friend of Nero who had been sent to govern Lusitania. He backed Galba, but was angry when Galba chose Piso as heir. On 15 January AD 69, he bribed the Praetorians to murder Galba and proclaim him emperor.","facts":["Poppaea: He was the first husband of Poppaea Sabina, whom Nero took from him in AD 58, and he was sent away to govern Lusitania.","Vitellius: The legions on the Rhine had already named Vitellius as emperor, and two armies marched on Italy.","Bedriacum: On 14 April AD 69, Otho's forces were beaten at the first battle of Bedriacum near Cremona, though he still had troops in reserve.","Choice: According to Tacitus and Suetonius, he refused to continue the war, and said that no more Romans should die for one man.","Suicide: He stabbed himself in the chest on 16 April AD 69, after a reign of about three months.","Image: Ancient writers describe him as vain and effeminate, wearing a wig and shaving his body hair, yet they praised his noble end."]},{"id":"vitellius","name":"Vitellius","latin":"Aulus Vitellius Germanicus Augustus","title":"Emperor","era":"Year of the Four Emperors","reign":"AD 69","born":"24 September AD 15, Rome","died":"22 December AD 69, Rome, aged 54","end":"Lynched by a mob","epithet":"The glutton emperor, killed in the civil war of AD 69.","rise":"Vitellius was sent by Galba to command the legions in Lower Germany. On 2 January AD 69, his troops proclaimed him emperor, and his generals Valens and Caecina marched on Italy and beat Otho.","facts":["Early life: He had been consul in AD 48 and governor of Africa, and was a favourite of Tiberius, Caligula, Claudius and Nero in turn.","Bedriacum: His generals defeated Otho at Bedriacum on 14 April AD 69, and Vitellius entered Rome in July.","Excess: Suetonius says he held enormous banquets, sometimes four a day, and his dish, the Shield of Minerva, cost a fortune.","Flavian revolt: In July AD 69, the legions in the East proclaimed Vespasian. Antonius Primus then beat the Vitellian army at the second battle of Bedriacum in October.","Capitol fire: In December AD 69, the Temple of Jupiter on the Capitoline burned during street fighting between the two sides.","Death: Vitellius was dragged through the Forum with a rope round his neck, abused, killed and thrown into the Tiber. He had reigned for about eight months."]},{"id":"vespasian","name":"Vespasian","latin":"Imperator Caesar Vespasianus Augustus","title":"Emperor","era":"Flavian Dynasty","reign":"AD 69 to 79","born":"17 November AD 9, Falacrinae, near Reate","died":"23 June AD 79, Aquae Cutiliae, aged 69","end":"Natural causes, fever","epithet":"The practical soldier emperor who restored order and began the Colosseum.","rise":"Vespasian was a general sent by Nero to crush the Jewish revolt in AD 67. After Nero's fall, the eastern legions proclaimed him emperor in July AD 69, and his supporters defeated Vitellius that December.","facts":["Origins: He came from a modest family of equestrian rank, and was the first emperor not born into the old aristocracy.","Judaea: His son Titus finished the war, taking Jerusalem and burning the Temple in AD 70.","Finance: He repaired the empire's wrecked finances with new taxes, including a famous tax on the urine collected from public toilets, the vectigal urinae.","Colosseum: He began the Flavian Amphitheatre around AD 70 to 72, on the drained site of Nero's artificial lake.","Other works: He built the Temple of Peace, rebuilt the Capitoline Temple after the fire, and held a census in AD 73 to 74.","Succession: By making his sons Titus and Domitian his heirs, he founded the Flavian dynasty, which lasted 27 years."]},{"id":"titus","name":"Titus","latin":"Imperator Titus Caesar Vespasianus Augustus","title":"Emperor","era":"Flavian Dynasty","reign":"AD 79 to 81","born":"30 December AD 39, Rome","died":"13 September AD 81, Aquae Cutiliae, aged 41","end":"Natural causes, fever","epithet":"The popular emperor who took Jerusalem and opened the Colosseum.","rise":"The eldest son of Vespasian, Titus was made co-ruler with his father in AD 71, and held the powers of a colleague. He succeeded peacefully on Vespasian's death in June AD 79.","facts":["Jerusalem: In AD 70, Titus besieged and took Jerusalem. The Temple was destroyed and many captives were enslaved.","Berenice: He had a long relationship with the Jewish queen Berenice, but sent her away to calm public opinion in Rome.","Vesuvius: In AD 79 Mount Vesuvius erupted and buried Pompeii and Herculaneum. The traditional date is 24 August, though finds at Pompeii now point to October. Titus sent relief and funds to the survivors.","Fire and plague: In AD 80, a fire burned for three days in Rome and a plague followed. Titus gave his own money to rebuild.","Colosseum: He formally opened the Flavian Amphitheatre in AD 80 with games that lasted 100 days, according to Cassius Dio.","Reputation: Suetonius called him the delight of the human race, and he is said to have lamented a day when he had not done a good deed."]},{"id":"domitian","name":"Domitian","latin":"Imperator Caesar Domitianus Augustus","title":"Emperor","era":"Flavian Dynasty","reign":"AD 81 to 96","born":"24 October AD 51, Rome","died":"18 September AD 96, Rome, aged 44","end":"Assassinated in a palace plot","epithet":"The stern last Flavian, hated by the Senate, loved by the army.","rise":"Domitian was Vespasian's younger son and succeeded his brother Titus in September AD 81. He had been kept from real power during his father's reign, and he took over with the army's approval.","facts":["Army pay: He raised soldiers' pay by a third, from 900 to 1,200 sesterces a year, and won their loyalty.","Dacia: War with the Dacian king Decebalus from AD 85 to 89 ended in a costly treaty, with Rome paying money to the Dacians.","Saturninus: In January AD 89, the governor Saturninus rebelled in Germania Superior, but the revolt was crushed within weeks.","Building: He built the Palace of Domitian on the Palatine, the Stadium (now Piazza Navona) and restored the Capitoline Temple after another fire.","Terror: From AD 93, he persecuted senators and philosophers on charges of treason, and he took the title of censor for life in AD 85.","Assassination: His wife Domitia and court officials plotted against him, and a freedman named Stephanus stabbed him. The Senate then erased his name from monuments."]},{"id":"nerva","name":"Nerva","latin":"Imperator Caesar Nerva Augustus","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 96 to 98","born":"8 November AD 30, Narnia","died":"27 January AD 98, Rome, aged 67","end":"Natural causes, after a stroke","epithet":"The elderly senator who founded the line of adoptive emperors.","rise":"After Domitian's murder on 18 September AD 96, the Senate chose Nerva, a respected 65 year old lawyer and former consul. He had no army behind him and no children, which made him a safe choice.","facts":["Senate relations: He swore not to execute any senator, recalled exiles and freed those accused of treason under Domitian.","Reforms: He cut taxes, reduced the cost of the imperial post and gave land to poor citizens, funded by the sale of palace goods.","Alimenta: He began a scheme to support poor Italian children, which Trajan later expanded.","Praetorian revolt: In AD 97, the Praetorians under Casperius Aelianus besieged him in the palace and forced him to hand over Domitian's killers.","Adoption of Trajan: In October AD 97, weakened by this crisis, Nerva adopted the governor Trajan, a popular general on the Rhine.","Building: He completed the Forum Transitorium, which was later called the Forum of Nerva, and he repaired roads."]},{"id":"trajan","name":"Trajan","latin":"Imperator Caesar Nerva Traianus Augustus","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 98 to 117","born":"18 September AD 53, Italica, Spain","died":"8 or 9 August AD 117, Selinus, Cilicia, aged 63","end":"Illness on the way back from war","epithet":"The soldier emperor under whom Rome reached its greatest size.","rise":"Trajan was a general commanding in Upper Germany when Nerva adopted him in October AD 97. He succeeded peacefully on 27 January AD 98, and was the first emperor born outside Italy.","facts":["Dacian Wars: He defeated King Decebalus in AD 101 to 102, and again in AD 105 to 106, turning Dacia into a province rich in gold.","Parthia: From AD 113, he invaded Parthia, captured Ctesiphon in AD 116 and reached the Persian Gulf, creating new provinces.","Trajan's Column: The Column, finished in AD 113, is 38 metres tall, and a spiral relief winds up it with over 2,500 figures.","Building: He built the largest forum in Rome, Trajan's Markets, a new harbour at Ostia and the Via Traiana in Italy.","Governing: His letters with Pliny the Younger survive, including one on how to treat Christians in Bithynia.","Legacy: The Senate gave him the title Optimus Princeps, the best of rulers, and later emperors were wished to be luckier than Augustus and better than Trajan."]},{"id":"hadrian","name":"Hadrian","latin":"Imperator Caesar Traianus Hadrianus Augustus","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 117 to 138","born":"24 January AD 76, Italica, Spain","died":"10 July AD 138, Baiae, aged 62","end":"Died after a long illness","epithet":"The travelling, Greek loving emperor who built the Wall in Britain.","rise":"Hadrian was Trajan's cousin and ward. According to the sources, Trajan's widow Plotina announced his adoption just after Trajan died in August AD 117, which many suspected was a trick.","facts":["Peace policy: He gave up Trajan's new eastern provinces in Mesopotamia and Armenia, and aimed at defending the empire's borders instead of expanding them.","Travel: He spent more than half his reign touring the provinces, from Britain to Egypt, and he inspected the legions in person.","Hadrian's Wall: In AD 122, he ordered a wall built across northern Britain, about 73 miles long, from the Tyne to the Solway.","Pantheon: He rebuilt the Pantheon around AD 126, with a dome 43 metres wide that was the largest in the world for centuries.","Bar Kokhba revolt: The Jewish uprising of AD 132 to 135 was crushed at great cost, and Jerusalem became Aelia Capitolina.","Antinous: His young companion Antinous drowned in the Nile in AD 130, and Hadrian founded a city and a cult in his memory."]},{"id":"antoninus","name":"Antoninus Pius","latin":"Imperator Caesar Titus Aelius Hadrianus Antoninus Augustus Pius","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 138 to 161","born":"19 September AD 86, Lanuvium","died":"7 March AD 161, Lorium, aged 74","end":"Natural causes, fever","epithet":"The calm, dutiful emperor of 23 years of peace.","rise":"A wealthy senator and former consul, Antoninus was adopted by Hadrian in February AD 138, on condition that he adopt Marcus Aurelius and Lucius Verus. He became emperor on Hadrian's death in July.","facts":["Title Pius: He won the name Pius, meaning dutiful, by persuading the Senate to deify Hadrian, which many senators had wanted to refuse.","Stay at home: He never left Italy as emperor, and ran the provinces through letters and trusted governors.","Antonine Wall: In AD 142, his governor Lollius Urbicus advanced into Scotland and built a turf wall between the Forth and Clyde, about 37 miles long.","Law: He reformed Roman law in favour of slaves and the accused, and encouraged the great jurists to work.","Faustina: His wife Faustina died in AD 141, and he built a temple to her in the Forum which still stands as the Church of San Lorenzo in Miranda.","Calm reign: His rule of 23 years was the longest since Augustus, and almost free from major wars."]},{"id":"marcus","name":"Marcus Aurelius","latin":"Imperator Caesar Marcus Aurelius Antoninus Augustus","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 161 to 180","born":"26 April AD 121, Rome","died":"17 March AD 180, Vindobona or Sirmium, aged 58","end":"Illness on campaign","epithet":"The philosopher emperor, author of the Meditations.","rise":"Marcus was adopted by Antoninus Pius in AD 138. When Antoninus died in March AD 161, Marcus insisted that his adoptive brother Lucius Verus share the throne, creating the first joint emperors of Rome.","facts":["Meditations: He wrote his private Stoic notes in Greek, probably during campaigns in the AD 170s, and they were not meant for publication.","Antonine Plague: A deadly epidemic, probably smallpox, spread through the empire from AD 165 and may have killed millions.","Marcomannic Wars: From AD 166, Marcus fought Germanic tribes on the Danube, and spent much of the rest of his reign at the front.","Avidius Cassius: In AD 175, the governor of Syria rebelled, but he was killed by his own officers within months.","Family: He married Faustina the Younger and they had around 13 children, but only Commodus and a few daughters outlived him.","Monuments: His bronze equestrian statue still stands on the Capitoline Hill, and a column in Rome records his northern wars."]},{"id":"verus","name":"Lucius Verus","latin":"Imperator Caesar Lucius Aurelius Verus Augustus","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 161 to 169","born":"15 December AD 130, Rome","died":"January or February AD 169, Altinum, aged 38","end":"Died of a sudden stroke","epithet":"Marcus Aurelius's co-emperor, who won the Parthian War.","rise":"Born Lucius Ceionius Commodus, he was adopted by Antoninus Pius in AD 138. When Antoninus died in AD 161, Marcus Aurelius made him joint Augustus, the first time Rome had two equal emperors.","facts":["Parthian War: When the Parthians invaded Armenia and Syria in AD 161, Verus went east, but his generals, such as Avidius Cassius, won the war.","Ctesiphon: Roman armies sacked the Parthian capital Ctesiphon in AD 165, and Verus took the title Parthicus Maximus.","Marriage: In AD 164, he married Marcus's daughter Lucilla in Ephesus, which tied the two emperors together.","Lifestyle: Ancient sources describe him as fond of gladiators, chariot racing and feasts, though his reputation may have been blackened.","Plague: His returning troops probably brought the Antonine Plague back to the West in AD 165 to 166.","Death: He collapsed from an apparent stroke on the road near Altinum. Rumours of poison by Marcus and Faustina were later invented."]},{"id":"commodus","name":"Commodus","latin":"Imperator Caesar Lucius Aurelius Commodus Augustus","title":"Emperor","era":"Nerva-Antonine Dynasty","reign":"AD 180 to 192","born":"31 August AD 161, Lanuvium","died":"31 December AD 192, Rome, aged 31","end":"Strangled by a wrestler","epithet":"The gladiator emperor who ended the age of good emperors.","rise":"Commodus was the son of Marcus Aurelius and was named Caesar as a small child. His father made him joint emperor in AD 177, and he became sole emperor on Marcus's death on 17 March AD 180, aged 18.","facts":["Peace with Germans: Soon after he took power, he ended the Marcomannic Wars on easy terms and returned to Rome.","Plot of Lucilla: In AD 182, his sister Lucilla plotted to have him killed. The attempt failed and she was exiled and later executed.","Hercules: He claimed to be the new Hercules, wore a lion skin and fought in the arena, according to Cassius Dio, who watched in the Senate.","Cleander: His favourite, the freedman Cleander, sold offices until a riot in AD 190 forced Commodus to have him killed.","Colonia Commodiana: After the great fire in AD 191, he renamed Rome Colonia Commodiana and planned to refound it.","Murder: The sources claim his mistress Marcia, the prefect Laetus and his chamberlain Eclectus poisoned him, and the wrestler Narcissus then strangled him in his bath."]}];
+var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":"Half legend, half memory. Seven kings in 244 years, ending with a tyrant and a revolution."},{"name":"Julio-Claudian Dynasty","span":"27 BC to AD 68","intro":"One family turns a republic into a monarchy while insisting that nothing has changed."},{"name":"Year of the Four Emperors","span":"AD 68 to 69","intro":"Nero dies without an heir. The legions learn that an emperor can be made outside Rome."},{"name":"Flavian Dynasty","span":"AD 69 to 96","intro":"A plain-spoken general and his two sons. They give Rome the Colosseum."},{"name":"Nerva-Antonine Dynasty","span":"AD 96 to 192","intro":"Heirs chosen by adoption, not birth. The empire reaches its widest borders and its longest peace."}];
+</script>
+<script>
+(function(){
+  var hall=document.getElementById('hall'),track=document.getElementById('track'),beams=document.getElementById('beams');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function roman(n){var m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],o='';m.forEach(function(p){while(n>=p[0]){o+=p[1];n-=p[0]}});return o}
+
+  /* ----- build the hall ----- */
+  var html=[];
+  html.push('<section class="entrance" data-who="The entrance" data-when="753 BC to AD 192">'+
+    '<div class="spqr">S · P · Q · R</div>'+
+    '<h1>The Hall of Kings and Caesars<span>Rome by night · 753 BC to AD 192</span></h1>'+
+    '<p>The museum is closed and the lamps are low. Twenty-five rulers stand in the dark, in the order they held power: the seven kings, then eighteen emperors, from Augustus to Commodus.</p>'+
+    '<div class="walk"><b></b>Scroll to walk the hall</div></section>');
+  var kingN=0,empN=0,eraIndex={},roomSize=[];
+  ERAS.forEach(function(e,i){eraIndex[e.name]=i;roomSize[i]=RULERS.filter(function(x){return x.era===e.name}).length});
+  var lastEra=null,inRoom=0;
+  RULERS.forEach(function(r,i){
+    var ei=eraIndex[r.era];
+    if(r.era!==lastEra){
+      var e=ERAS[ei],n=roomSize[ei];
+      html.push('<section class="gate" id="era-'+ei+'" data-who="'+esc(e.name)+'" data-when="'+esc(e.span)+'">'+
+        '<div class="room">Room '+roman(ei+1)+'</div><h2>'+esc(e.name)+'</h2><div class="span">'+esc(e.span)+'</div>'+
+        '<p>'+esc(e.intro)+'</p><div class="count">'+n+(e.kings?' kings':(n===1?' emperor':' emperors'))+'</div></section>');
+      lastEra=r.era;inRoom=0;
+    }
+    var king=/King/.test(r.title),num=king?(++kingN):(++empN);
+    var label=(king?'King ':'Emperor ')+roman(num);
+    var facts=r.facts.map(function(f){var k=f.indexOf(':');return '<li>'+(k>0&&k<40?'<b>'+esc(f.slice(0,k+1))+'</b>'+esc(f.slice(k+1)):esc(f))+'</li>'}).join('');
+    html.push('<article class="bay" data-i="'+i+'" data-era="'+ei+'" data-n="'+(inRoom++)+'" data-who="'+esc(r.name)+'" data-when="'+esc(r.reign)+'">'+
+      '<div class="niche" data-num="'+roman(num)+'"><img src="img/'+r.id+'.webp" alt="Marble bust of '+esc(r.name)+', an artist\'s impression" decoding="async" draggable="false"><i class="beam"></i><i class="dark"></i></div>'+
+      '<div class="plaque"><div class="num">'+label+'</div><h3>'+esc(r.name)+'</h3><div class="reign">'+esc(r.reign)+'</div><p class="epithet">'+esc(r.epithet)+'</p></div>'+
+      '<button class="more" aria-expanded="false" aria-controls="d'+i+'">Details <i>▼</i></button>'+
+      '<div class="drop" id="d'+i+'"><div class="drop-in"><div class="scroll" tabindex="-1">'+
+        '<p class="latin">'+esc(r.latin)+'</p>'+
+        '<dl><dt>Title</dt><dd>'+esc(r.title)+'</dd><dt>Born</dt><dd>'+esc(r.born)+'</dd><dt>Died</dt><dd>'+esc(r.died)+'</dd><dt>The end</dt><dd>'+esc(r.end)+'</dd></dl>'+
+        '<p class="rise">'+esc(r.rise)+'</p><ul>'+facts+'</ul>'+
+      '</div></div></div></article>');
+  });
+  html.push('<section class="finis" data-who="The far wall" data-when="AD 192 and after"><h2>Finis</h2>'+
+    '<p>On the last night of AD 192 a wrestler called Narcissus strangled Commodus in his bath. The Senate damned his memory before morning, and the line of adopted and inherited emperors that began with Nerva was over.</p>'+
+    '<p>The historian Cassius Dio, who sat in that Senate, wrote that Rome had passed from a kingdom of gold to one of iron and rust. Within three months the Praetorian Guard was selling the throne to the highest bidder.</p>'+
+    '<button id="back">Walk back to the entrance</button></section>');
+  track.innerHTML=html.join('');
+  track.querySelectorAll('.niche img').forEach(function(im){
+    im.addEventListener('error',function(){im.closest('.bay').classList.add('noimg')});
+  });
+
+  var stops=[].slice.call(track.children);
+  var bays=[].slice.call(track.querySelectorAll('.bay'));
+  var gates=[].slice.call(track.querySelectorAll('.gate'));
+  var rail=document.getElementById('rail'),pin=document.getElementById('pin'),railBtns=[];
+  var who=document.getElementById('who'),when=document.getElementById('when');
+
+  /* ----- geometry is measured once and cached, so a frame never reads layout ----- */
+  var vw=1,maxX=0,railW=1;
+  function measure(){
+    vw=hall.clientWidth;maxX=Math.max(0,track.offsetWidth-vw);railW=rail.clientWidth;
+    for(var i=0;i<stops.length;i++){var el=stops[i];el._l=el.offsetLeft;el._c=el._l+el.offsetWidth/2}
+  }
+
+  /* ----- the glide: wheel, drag and keys all set a target, one loop eases towards it ----- */
+  var pos=0,target=0,raf=0,last=0,WHEEL_TAU=240,FLICK_TAU=460,tau=WHEEL_TAU;
+  var BEAM_PERIOD=1320.05;
+  function clamp(v){return Math.max(0,Math.min(maxX,v))}
+  function render(){
+    track.style.transform='translate3d('+(-pos).toFixed(2)+'px,0,0)';
+    beams.style.transform='translate3d('+(-((pos*.22)%BEAM_PERIOD)).toFixed(2)+'px,0,0)';
+    onMove();
+  }
+  function frame(t){
+    var dt=t-last;last=t;
+    if(!(dt>0))dt=16.7;if(dt>64)dt=64;
+    var d=target-pos;
+    if(Math.abs(d)<.06){pos=target;raf=0;render();return}
+    pos+=d*(1-Math.exp(-dt/tau));
+    render();
+    raf=requestAnimationFrame(frame);
+  }
+  function glide(to,opts){
+    target=Math.round(clamp(to));
+    tau=(opts&&opts.tau)||WHEEL_TAU;
+    if(reduce||(opts&&opts.instant)){pos=target;render();return}
+    if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}
+  }
+  function canScroll(el,dy){return dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1}
+  hall.addEventListener('wheel',function(e){
+    if(e.ctrlKey)return;
+    var vertical=Math.abs(e.deltaY)>=Math.abs(e.deltaX);
+    var box=e.target.closest&&e.target.closest('.scroll');
+    if(box&&vertical&&canScroll(box,e.deltaY))return;
+    e.preventDefault();
+    var d=vertical?e.deltaY:e.deltaX;
+    if(e.deltaMode===1)d*=34;else if(e.deltaMode===2)d*=vw*.8;
+    glide(target+d*1.2);
+  },{passive:false});
+  /* the hall never scrolls natively; undo any jump the browser makes when focus moves */
+  hall.addEventListener('scroll',function(){if(hall.scrollLeft)hall.scrollLeft=0;if(hall.scrollTop)hall.scrollTop=0});
+
+  /* drag or swipe to walk, with a flick that carries on */
+  var drag=null,moved=false;
+  hall.addEventListener('pointerdown',function(e){
+    moved=false;
+    var mouse=e.pointerType==='mouse';
+    if(mouse&&(e.button!==0||e.target.closest('.scroll,button,a')))return;
+    drag={id:e.pointerId,x:e.clientX,s:pos,lx:e.clientX,lt:e.timeStamp,v:0};
+    target=pos;
+  });
+  document.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    var dx=e.clientX-drag.x;
+    if(!moved){if(Math.abs(dx)<6)return;moved=true;hall.classList.add('dragging');drag.x=e.clientX;dx=0}
+    var dt=e.timeStamp-drag.lt;
+    if(dt>0){drag.v=drag.v*.55+((drag.lx-e.clientX)/dt)*.45;drag.lx=e.clientX;drag.lt=e.timeStamp}
+    pos=target=clamp(drag.s-dx);
+    if(!raf)render();
+  });
+  function endDrag(e){
+    if(!drag||(e&&e.pointerId!==undefined&&e.pointerId!==drag.id))return;
+    var d=drag;drag=null;hall.classList.remove('dragging');
+    if(moved&&e&&e.type==='pointerup'&&e.timeStamp-d.lt<90&&Math.abs(d.v)>.08){
+      glide(pos+d.v*FLICK_TAU,{tau:FLICK_TAU});
+    }else{target=Math.round(pos);if(!raf&&target!==pos){pos=target;render()}}
+  }
+  document.addEventListener('pointerup',endDrag);
+  document.addEventListener('pointercancel',endDrag);
+  window.addEventListener('blur',function(){endDrag()});
+
+  /* ----- stops, keys and the guide rail ----- */
+  function goTo(el,opts){glide(el._c-vw/2,opts)}
+  function nearestTo(c){
+    var best=0,bd=1e12;
+    for(var i=0;i<stops.length;i++){var d=Math.abs(stops[i]._c-c);if(d<bd){bd=d;best=i}}
+    return best;
+  }
+  function step(dir){
+    var c=target+vw/2,i=nearestTo(c),off=stops[i]._c-c;
+    if(dir>0&&off>40||dir<0&&off<-40){goTo(stops[i],{tau:320});return}
+    var n=Math.max(0,Math.min(stops.length-1,i+dir));
+    if(n===0)glide(0,{tau:320});else goTo(stops[n],{tau:320});
+  }
+  document.getElementById('prev').onclick=function(){step(-1)};
+  document.getElementById('next').onclick=function(){step(1)};
+  document.getElementById('back').onclick=function(){glide(0,{tau:520})};
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+    if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+    else if(e.key==='Home'){e.preventDefault();glide(0,{tau:520})}
+    else if(e.key==='End'){e.preventDefault();glide(maxX,{tau:520})}
+    else if(e.key==='Escape'){closeAll()}
+  });
+  /* tabbing to a bay that is off screen walks the hall to it */
+  track.addEventListener('focusin',function(e){
+    var b=e.target.closest('.bay');
+    if(!b||drag)return;
+    var x=b._c-target;
+    if(x<vw*.12||x>vw*.88)goTo(b,{tau:320});
+  });
+
+  ERAS.forEach(function(e,i){
+    var b=document.createElement('button');
+    b.style.flex=roomSize[i]+' 1 0';b.setAttribute('aria-label',e.name+', '+e.span);
+    b.innerHTML='<span>'+esc(e.name)+' · '+esc(e.span)+'</span>';
+    b.onclick=function(){glide(gates[i]._l-Math.max(24,vw*.08),{tau:520})};
+    rail.insertBefore(b,pin);railBtns.push(b);
+  });
+
+  /* ----- what happens as you walk ----- */
+  var lastStop=-1,litRoom=-2;
+  function lightRoom(room){
+    var dir=room>=litRoom?1:-1;
+    for(var k=0;k<bays.length;k++){
+      var b=bays[k],on=+b.dataset.era===room;
+      if(on){
+        /* lamps come on one after another, starting from the side you walked in */
+        var n=+b.dataset.n;
+        b.style.setProperty('--k',dir>0?n:roomSize[room]-1-n);
+      }
+      b.classList.toggle('lit',on);
+    }
+    litRoom=room;
+  }
+  function onMove(){
+    var c=pos+vw/2,i=nearestTo(c),el=stops[i];
+    if(i!==lastStop){
+      lastStop=i;who.textContent=el.dataset.who;when.textContent=el.dataset.when;
+      var era=el.classList.contains('bay')?+el.dataset.era:(el.id?+el.id.slice(4):(i===0?-1:99));
+      for(var r=0;r<railBtns.length;r++)railBtns[r].classList.toggle('on',r===era);
+    }
+    /* a room lights up when its doorway comes into the right-hand part of the view */
+    var probe=pos+vw*.66,room=-1;
+    for(var g=0;g<gates.length;g++){if(gates[g]._l<=probe)room=g}
+    if(room!==litRoom)lightRoom(room);
+    /* the pin on the rail moves one equal step per ruler */
+    var k=0;
+    while(k<bays.length-1&&bays[k+1]._c<=c)k++;
+    var frac=0;
+    if(c>bays[0]._c&&k<bays.length-1)frac=(c-bays[k]._c)/(bays[k+1]._c-bays[k]._c);
+    else if(c<=bays[0]._c)k=0,frac=-.5*Math.max(0,Math.min(1,(bays[0]._c-c)/Math.max(1,bays[0]._c-vw/2)));
+    var p=Math.max(0,Math.min(1,(k+frac+.5)/bays.length));
+    pin.style.transform='translate3d('+(p*railW).toFixed(1)+'px,0,0) rotate(45deg)';
+  }
+
+  /* ----- the dropdowns ----- */
+  function closeAll(except){
+    bays.forEach(function(b){if(b!==except&&b.classList.contains('open')){b.classList.remove('open');b.querySelector('.more').setAttribute('aria-expanded','false')}});
+  }
+  track.addEventListener('click',function(e){
+    if(moved){moved=false;return}
+    var btn=e.target.closest('.more'),bay;
+    if(btn){bay=btn.closest('.bay')}
+    else if(e.target.closest('.niche,.plaque')){bay=e.target.closest('.bay')}
+    if(!bay)return;
+    var open=!bay.classList.contains('open');
+    closeAll(bay);
+    bay.classList.toggle('open',open);
+    bay.querySelector('.more').setAttribute('aria-expanded',open?'true':'false');
+    if(open){
+      bay.querySelector('.scroll').scrollTop=0;
+      /* the bay widens for half a second; aim once it has settled */
+      setTimeout(function(){measure();goTo(bay,{tau:320})},reduce?0:540);
+    }
+  });
+
+  /* ----- torchlight follows the pointer ----- */
+  var torch=document.getElementById('torch');
+  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var tx=0,ty=0,tq=false;
+    window.addEventListener('mousemove',function(e){
+      if(drag)return;
+      tx=e.clientX;ty=e.clientY;
+      if(!tq){tq=true;requestAnimationFrame(function(){tq=false;torch.style.setProperty('--mx',tx+'px');torch.style.setProperty('--my',ty+'px')})}
+    },{passive:true});
+  }
+
+  /* ----- dust in the lamplight ----- */
+  (function(){
+    if(reduce)return;
+    var cv=document.getElementById('motes'),cx=cv.getContext('2d'),W,H,dpr=Math.min(1.5,window.devicePixelRatio||1),P=[];
+    function size(){W=cv.width=Math.round(innerWidth*dpr);H=cv.height=Math.round(innerHeight*dpr)}
+    size();window.addEventListener('resize',size);
+    for(var i=0;i<40;i++)P.push({x:Math.random(),y:Math.random()*.8,r:.5+Math.random()*1.3,s:.00008+Math.random()*.00022,p:Math.random()*6.28,a:.12+Math.random()*.4});
+    var prev=0,t0=0;
+    function draw(t){
+      requestAnimationFrame(draw);
+      if(document.hidden||t-t0<33)return;t0=t;
+      var dx=(pos-prev)/innerWidth;prev=pos;
+      cx.clearRect(0,0,W,H);
+      cx.fillStyle='#cfdcf7';
+      for(var i=0;i<P.length;i++){var m=P[i];
+        m.x-=dx*.35*m.r;m.y-=m.s;m.x+=Math.sin(t*.0004+m.p)*.00012;
+        if(m.y<-.02)m.y=.82;if(m.x<-.02)m.x+=1.04;if(m.x>1.02)m.x-=1.04;
+        cx.globalAlpha=m.a*(.55+.45*Math.sin(t*.0011+m.p));
+        cx.beginPath();cx.arc(m.x*W,m.y*H,m.r*dpr,0,6.283);cx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  /* ----- keep the cache honest when anything changes size ----- */
+  function relayout(){measure();target=Math.round(clamp(target));if(!raf){pos=clamp(pos);render()}}
+  if(window.ResizeObserver){new ResizeObserver(relayout).observe(track)}
+  window.addEventListener('resize',relayout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+  window.addEventListener('load',relayout);
+  measure();render();
+})();
+
+</script>
+</body>
+</html>
