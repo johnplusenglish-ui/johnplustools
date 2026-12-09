@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bay::before{content:"";position:absolute;right:-4px;top:5.5vh;bottom:22%;width:8px;z-index:0;
   background:linear-gradient(90deg,#070a12,#222e4a 45%,#33426a 55%,#0b101c);opacity:.75}
 
-.niche{position:relative;flex:1 1 auto;min-height:150px;width:100%;max-width:330px;border-radius:999px 999px 0 0;overflow:hidden;
+.niche{position:relative;flex:1 1 auto;min-height:150px;width:100%;max-width:min(330px,calc((94.5vh - 265px)*.7));border-radius:999px 999px 0 0;overflow:hidden;
   background:radial-gradient(ellipse at 50% 18%,#18243c 0,#0a101d 55%,#05070d 100%);
   box-shadow:0 0 0 1px rgba(120,145,200,.22),0 0 0 7px #0a0f1b,0 0 0 8px rgba(120,145,200,.16),0 30px 60px rgba(0,0,0,.6);
   transition:flex-basis .5s,filter .9s}
@@ -115,8 +115,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bay.lit .niche .dark{opacity:0;transition-delay:calc(var(--k,0)*150ms)}
 .niche::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(5,7,13,0) 55%,rgba(5,7,13,.75) 100%),radial-gradient(ellipse at 50% 30%,transparent 45%,rgba(4,6,12,.7) 100%)}
-.bay.open .niche{flex:0 0 28vh;min-height:150px}
-.bay.open .niche img,.bay.open.lit .niche img{object-position:50% 16%;transform:scale(1.02)}
+.bay.open .niche{flex:0 0 33vh;min-height:170px;width:auto;max-width:none;aspect-ratio:.718}
+/* opened: the niche narrows to the bust's own shape, so the whole bust stays in view, only smaller */
+.bay.open .niche img,.bay.open.lit .niche img{height:auto;bottom:auto;transform:none}
+/* one card selected: every other bust goes dark */
+.track.has-open .bay:not(.open) .niche .dark{opacity:.82;transition-delay:0s}
+.track.has-open .bay:not(.open) .niche .beam{opacity:0;transition-delay:0s}
+.track.has-open .bay:not(.open) .niche img{transform:scale(1.02);transition-delay:0s}
+.track.has-open .bay:not(.open) .plaque{opacity:.3;transition-delay:0s}
+.track.has-open .bay:not(.open) .more{opacity:.4}
+.track.has-open .bay:not(.open) .more:hover,.track.has-open .bay:not(.open) .more:focus-visible{opacity:1}
 .bay.open .plaque .epithet{display:none}
 .bay.noimg .niche img{display:none}
 .bay.noimg .niche::before{content:attr(data-num);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:54px;letter-spacing:.08em;color:rgba(157,184,234,.18)}
@@ -139,7 +147,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .drop{flex:none;width:100%;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1);min-height:0}
 .bay.open .drop{grid-template-rows:1fr}
 .drop-in{min-height:0;overflow:hidden}
-.scroll{max-height:max(170px,calc(66.5vh - 250px));overflow-y:auto;margin-top:12px;padding:16px 16px 18px;text-align:left;cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;
+.scroll{max-height:max(160px,calc(61.5vh - 245px));overflow-y:auto;margin-top:12px;padding:16px 16px 18px;text-align:left;cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;
   background:linear-gradient(180deg,rgba(16,24,42,.92),rgba(8,12,22,.94));border:1px solid rgba(157,184,234,.16);border-top:1px solid rgba(201,171,110,.5);
   scrollbar-width:thin;scrollbar-color:#33426a transparent;overscroll-behavior:contain}
 .scroll .latin{font-family:var(--display);font-size:11px;letter-spacing:.14em;line-height:1.5;color:var(--brass);margin:0 0 12px}
@@ -193,8 +201,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 @media (max-height:620px){
   .plaque .epithet{display:none}
-  .bay.open .niche{flex-basis:20vh;min-height:90px}
-  .scroll{max-height:max(150px,calc(74vh - 215px))}
+  .bay.open .niche{flex-basis:30vh;min-height:120px}
+  .scroll{max-height:max(130px,calc(64.5vh - 205px))}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
@@ -278,7 +286,7 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
   var vw=1,maxX=0,railW=1;
   function measure(){
     vw=hall.clientWidth;maxX=Math.max(0,track.offsetWidth-vw);railW=rail.clientWidth;
-    for(var i=0;i<stops.length;i++){var el=stops[i];el._l=el.offsetLeft;el._c=el._l+el.offsetWidth/2}
+    for(var i=0;i<stops.length;i++){var el=stops[i];el._l=el.offsetLeft;el._w=el.offsetWidth;el._c=el._l+el._w/2}
   }
 
   /* ----- the glide: wheel, drag and keys all set a target, one loop eases towards it ----- */
@@ -296,6 +304,7 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
     var d=target-pos;
     if(Math.abs(d)<.06){pos=target;raf=0;render();return}
     pos+=d*(1-Math.exp(-dt/tau));
+    leaveCheck();
     render();
     raf=requestAnimationFrame(frame);
   }
@@ -335,6 +344,7 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
     var dt=e.timeStamp-drag.lt;
     if(dt>0){drag.v=drag.v*.55+((drag.lx-e.clientX)/dt)*.45;drag.lx=e.clientX;drag.lt=e.timeStamp}
     pos=target=clamp(drag.s-dx);
+    leaveCheck();
     if(!raf)render();
   });
   function endDrag(e){
@@ -426,8 +436,24 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
   }
 
   /* ----- the dropdowns ----- */
+  var openBay=null,openSeen=false;
   function closeAll(except){
     bays.forEach(function(b){if(b!==except&&b.classList.contains('open')){b.classList.remove('open');b.querySelector('.more').setAttribute('aria-expanded','false')}});
+    if(!except){openBay=null;track.classList.remove('has-open')}
+  }
+  /* walk right past an open card and it closes itself, so the room lights come back */
+  function leaveCheck(){
+    var b=openBay;
+    if(!b)return;
+    if(b._l+b._w>pos-40&&b._l<pos+vw+40){openSeen=true;return}
+    if(!openSeen)return;   /* opened while off screen: wait until the walk has reached it */
+    var before=b.offsetWidth,wasLeft=b._l<pos;
+    b.style.transition='none';
+    closeAll();
+    var shrink=before-b.offsetWidth;
+    b.offsetWidth;b.style.transition='';
+    measure();
+    if(wasLeft&&shrink){pos-=shrink;target=Math.round(clamp(target-shrink));if(drag)drag.s-=shrink}
   }
   track.addEventListener('click',function(e){
     if(moved){moved=false;return}
@@ -438,6 +464,8 @@ var ERAS=[{"name":"The Seven Kings","span":"753 to 509 BC","kings":true,"intro":
     var open=!bay.classList.contains('open');
     closeAll(bay);
     bay.classList.toggle('open',open);
+    openBay=open?bay:null;openSeen=false;
+    track.classList.toggle('has-open',open);
     bay.querySelector('.more').setAttribute('aria-expanded',open?'true':'false');
     if(open){
       bay.querySelector('.scroll').scrollTop=0;
