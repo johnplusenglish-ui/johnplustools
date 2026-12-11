@@ -268,5 +268,95 @@ window.ROME_IMAGES.borghese = {
   "lic": "Public domain",
   "by": "Raphael",
   "page": "https://commons.wikimedia.org/wiki/File:Lady_with_unicorn_by_Rafael_Santi.jpg"
+ },
+ "rossi": {
+  "src": "img/rossi-m.jpg",
+  "sm": "img/rossi-s.jpg",
+  "w": 960,
+  "h": 640,
+  "lic": "CC BY-SA 4.0",
+  "by": "Fabrizio Garrisi",
+  "page": "https://commons.wikimedia.org/wiki/File:Mariano_Rossi,_Affreschi_della_volta_del_Salone_d%27ingresso_FG01.jpg",
+  "big": "img/rossi-l.jpg"
+ },
+ "satyr": {
+  "src": "img/satyr-m.jpg",
+  "sm": "img/satyr-s.jpg",
+  "w": 960,
+  "h": 1440,
+  "lic": "CC BY-SA 4.0",
+  "by": "Burkhard Mücke",
+  "page": "https://commons.wikimedia.org/wiki/File:Satyr_on_a_dolphin_01.jpg",
+  "big": "img/satyr-l.jpg"
+ },
+ "ortolano": {
+  "src": "img/ortolano-m.jpg",
+  "sm": "img/ortolano-s.jpg",
+  "w": 960,
+  "h": 1265,
+  "lic": "CC BY-SA 4.0",
+  "by": "Fabrizio Garrisi",
+  "page": "https://commons.wikimedia.org/wiki/File:30-_Giovanni_Battista_Benvenuti_l%27Ortolano,_Compianto_sul_Cristo_morto_-FG30.jpg",
+  "big": "img/ortolano-l.jpg"
+ },
+ "francia": {
+  "src": "img/francia-m.jpg",
+  "sm": "img/francia-s.jpg",
+  "w": 960,
+  "h": 1312,
+  "lic": "CC BY-SA 4.0",
+  "by": "Fabrizio Garrisi",
+  "page": "https://commons.wikimedia.org/wiki/File:25-_Francesco_Raibolini_il_Francia,_Santo_Stefano,_circa_1475_-FG25.jpg",
+  "big": "img/francia-l.jpg"
+ },
+ "zucchi": {
+  "src": "img/zucchi-m.jpg",
+  "sm": "img/zucchi-s.jpg",
+  "w": 960,
+  "h": 1286,
+  "lic": "CC BY-SA 4.0",
+  "by": "Fabrizio Garrisi",
+  "page": "https://commons.wikimedia.org/wiki/File:31-_Jacopo_Zucchi,_Amore_e_Psiche,_1589_-FG31.jpg",
+  "big": "img/zucchi-l.jpg"
+ },
+ "lanfranco": {
+  "src": "img/lanfranco-m.jpg",
+  "sm": "img/lanfranco-s.jpg",
+  "w": 960,
+  "h": 571,
+  "lic": "CC BY-SA 4.0",
+  "by": "Fabrizio Garrisi",
+  "page": "https://commons.wikimedia.org/wiki/File:11-_Giovanni_Lanfranco,_Il_concilio_degli_Dei,_1624-25_-FG11.jpg",
+  "big": "img/lanfranco-l.jpg"
+ },
+ "savoldo": {
+  "src": "img/savoldo-m.jpg",
+  "sm": "img/savoldo-s.jpg",
+  "w": 960,
+  "h": 800,
+  "lic": "CC BY-SA 4.0",
+  "by": "Fabrizio Garrisi",
+  "page": "https://commons.wikimedia.org/wiki/File:25-_Giovanni_Gerolamo_Savoldo,_Tobiolo_e_l%27Angelo,_1530_circa_-FG23.jpg",
+  "big": "img/savoldo-l.jpg"
+ },
+ "lamentation": {
+  "src": "img/lamentation-m.jpg",
+  "sm": "img/lamentation-s.jpg",
+  "w": 960,
+  "h": 1242,
+  "lic": "Public domain",
+  "by": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_The_Deposition_(Galleria_Borghese).jpg",
+  "big": "img/lamentation-l.jpg"
+ },
+ "lotto": {
+  "src": "img/lotto-m.jpg",
+  "sm": "img/lotto-s.jpg",
+  "w": 960,
+  "h": 1100,
+  "lic": "CC BY 3.0",
+  "by": "Sailko",
+  "page": "https://commons.wikimedia.org/wiki/File:Lorenzo_lotto,_ritratto_di_mercurio_bua,_1535_ca._01.jpg",
+  "big": "img/lotto-l.jpg"
  }
 };

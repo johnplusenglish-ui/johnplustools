@@ -17,13 +17,14 @@ window.ROME.museums.push({
       name: "Ground floor",
       sub: "Sculpture, and a room of Caravaggio",
       rooms: [
-        { id: "hall", stone: "giallo", num: "", name: "Entrance Hall", works: ["mosaic"] },
+        { id: "hall", stone: "giallo", num: "", name: "Entrance Hall", works: ["mosaic", "rossi"] },
         { id: "r1", stone: "porfido", num: "I", name: "Room of Paolina", works: ["paolina"] },
         { id: "r2", stone: "lapis", num: "II", name: "Room of David", works: ["david"] },
         { id: "r3", stone: "verde", num: "III", name: "Room of Apollo and Daphne", works: ["apollo"] },
         { id: "r4", stone: "giallo", num: "IV", name: "Room of the Emperors", works: ["proserpina"] },
         { id: "r5", stone: "porfido", num: "V", name: "Room of the Hermaphrodite", works: ["hermaphrodite"] },
         { id: "r6", stone: "lapis", num: "VI", name: "Room of Aeneas and Anchises", works: ["aeneas", "truth"] },
+        { id: "r7", stone: "verde", num: "VII", name: "Egyptian Room", works: ["satyr"] },
         { id: "r8", stone: "nero", num: "VIII", name: "Room of Silenus", works: ["fruit", "bacchus", "palafrenieri", "jerome", "goliath", "baptist"] }
       ]
     },
@@ -32,11 +33,12 @@ window.ROME.museums.push({
       name: "Upper floor",
       sub: "The picture gallery",
       rooms: [
-        { id: "r9", stone: "verde", num: "IX", name: "Room of Dido", works: ["deposition", "unicorn"] },
-        { id: "r10", stone: "giallo", num: "X", name: "Room of Hercules", works: ["danae", "cranach"] },
-        { id: "r14", stone: "porfido", num: "XIV", name: "Lanfranco's Loggia", works: ["scipione", "amalthea"] },
+        { id: "r9", stone: "verde", num: "IX", name: "Room of Dido", works: ["deposition", "unicorn", "ortolano", "francia"] },
+        { id: "r10", stone: "giallo", num: "X", name: "Room of Hercules", works: ["danae", "cranach", "zucchi"] },
+        { id: "r14", stone: "porfido", num: "XIV", name: "Lanfranco's Loggia", works: ["lanfranco", "scipione", "amalthea"] },
+        { id: "r15", stone: "giallo", num: "XV", name: "Room of Aurora", works: ["savoldo", "lamentation"] },
         { id: "r19", stone: "lapis", num: "XIX", name: "Room of Helen and Paris", works: ["diana", "barocci", "fontana"] },
-        { id: "r20", stone: "verde", num: "XX", name: "Room of Psyche", works: ["sacred", "antonello"] }
+        { id: "r20", stone: "verde", num: "XX", name: "Room of Psyche", works: ["sacred", "antonello", "lotto"] }
       ]
     }
   ],
@@ -528,6 +530,210 @@ window.ROME.museums.push({
         "The carved relief on it: a horse without a bridle, and a man being beaten. Passion untamed and passion punished.",
         "Two rabbits in the landscape on the left, a wish for children.",
         "The two backgrounds: a dark castle on a hill behind the bride, a lake and a village behind Venus."
+      ]
+    },
+    rossi: {
+      title: "The Entrance Hall Ceiling",
+      artist: "Mariano Rossi",
+      date: "1775 to 1779",
+      medium: "Fresco",
+      type: "Painting",
+      wide: true,
+      ownFrame: true,
+      lead: "Before you look at a single statue, look up. The whole ceiling is one painting, and it was made to celebrate a baby.",
+      facts: [
+        { k: "A birthday present", t: "Prince Marcantonio IV Borghese had the villa redecorated in the 1770s by the architect Antonio Asprucci. His first son, Camillo, was born on 8 August 1775, and the hero of the ceiling is the Roman general Furius Camillus. The shared name is no accident. That baby grew up to marry Napoleon's sister Paolina, the woman on the couch in Room I." },
+        { k: "What's going on", t: "Romulus, the founder of Rome, has gone up to Olympus to ask Jupiter for help. Down below, Camillus is driving the Gauls of King Brennus out of the city. The full title is a mouthful: Romulus received on Olympus by Jupiter to favour the victory of Furius Camillus over Brennus." },
+        { k: "The second Romulus", t: "Ancient writers called Camillus the second founder of Rome, which is why the two share a ceiling. The name also pointed back to Camillo Borghese, Pope Paul V, the uncle who made the family's fortune." },
+        { k: "A lesson for the heir", t: "Around the centre, Justice, Fidelity and Honour defeat Calumny, Deceit and Falsehood, with help from Time. It reads together with the marble horseman on the wall, Marcus Curtius leaping into the chasm to save Rome, which Asprucci moved to face the door in 1776. Both tell the boy the same thing: this is how a Roman prince behaves." },
+        { k: "Old-fashioned on purpose", t: "By the 1770s taste in Rome was turning cool and classical. Rossi, a Sicilian, painted a swirling sky full of figures in the grand manner of a century earlier." }
+      ],
+      look: [
+        "Romulus in front of Jupiter, almost at the centre, in a burst of light.",
+        "Camillus and the battle with the Gauls, on the side opposite the front door.",
+        "High on the walls below: busts of the twelve Caesars in their niches."
+      ]
+    },
+    satyr: {
+      title: "Satyr on a Dolphin",
+      artist: "Roman, reworked in the 1500s",
+      date: "1st century AD, with later repairs",
+      medium: "White marble, 103 cm high",
+      type: "Antiquity",
+      lead: "A grinning boy riding a dolphin, in the middle of the Egyptian Room. Raphael's circle seems to have borrowed him.",
+      facts: [
+        { k: "Jonah's double", t: "The museum's catalogue says this figure seems to have inspired the Jonah in the Chigi Chapel of Santa Maria del Popolo, carved by Lorenzetto to a design by Raphael and finished in 1520. The church is on the far side of the park, so you can compare them the same day." },
+        { k: "Bought in a job lot", t: "It stood in Palazzo Della Valle, passed to the Medici and then to the Ceoli family. Scipione Borghese bought the whole Ceoli collection in 1607." },
+        { k: "It was a fountain", t: "In 1650 and 1700 it's recorded as a fountain in the garden. By the mid 1700s it was in the basement. In the 1800s the sculptor Antonio D'Este gave the dolphin a new tail and carved the base of waves. The plan was to have water running from the dolphin's mouth." },
+        { k: "Four names", t: "He's been called Narcissus, Palaemon and Arion. Today he's a satyr, and the only proof is his ears." },
+        { k: "The room around him", t: "Asprucci designed the Egyptian Room between 1779 and 1782 to hold the family's Egyptian statues, and other Roman palaces copied the idea. The ceiling, by Tommaso Conca, shows the Nile. The floor has Roman mosaic panels from the 3rd century." }
+      ],
+      look: [
+        "The pointed ears, the only sign he's a satyr.",
+        "One hand holding the dolphin's mouth open. Look for the teeth.",
+        "The base of waves, added in the 1800s.",
+        "On the pedestal below: Roman griffins with their tails crossed.",
+        "On the ceiling: the planet Uranus, shown as the dog-headed Egyptian god Anubis."
+      ]
+    },
+    ortolano: {
+      title: "The Lamentation",
+      artist: "Ortolano (Giovanni Battista Benvenuti)",
+      date: "1515 to 1520",
+      medium: "Oil on panel, moved onto aluminium, 241 x 181.5 cm",
+      type: "Painting",
+      ownFrame: true,
+      lead: "A big, bright altarpiece from Ferrara, hanging near the Raphael it learned from.",
+      facts: [
+        { k: "Lifted off an altar", t: "It was painted for a church in Ferrara known as La Madonnina. In 1620 it was taken from the altar for Scipione Borghese, and the church got a copy to fill the gap." },
+        { k: "Why he could", t: "Ferrara passed to the Papal State in 1598. After that, a cardinal who was the pope's nephew found Ferrarese paintings easy to come by." },
+        { k: "A pupil of Raphael, at a distance", t: "The grouping owes a clear debt to Raphael's Deposition, and scholars think Ortolano visited Rome in the later 1510s. By 1650 the two pictures were hanging in the same room of the villa." },
+        { k: "Ferrara as Jerusalem", t: "The holy city in the background has the fortified walls of Ferrara. People praying in front of it saw the Passion happening outside their own town." },
+        { k: "From wood to metal", t: "Between 1972 and 1974 the restorer Ottorino Nonfarmale moved the whole paint layer off its wooden panel and onto aluminium." }
+      ],
+      look: [
+        "St Christopher wading through the water with the Christ Child on his shoulders, on the left.",
+        "Joseph of Arimathea holding up the nails from the cross.",
+        "The hill of Golgotha, top right. The two thieves are still on their crosses. Christ's is empty, with a ladder against it.",
+        "The man in shadow on the far right. He looks like a portrait, and may be the founder of the church.",
+        "The city walls in the distance: Jerusalem, looking a lot like Ferrara."
+      ]
+    },
+    francia: {
+      title: "Saint Stephen",
+      artist: "Francesco Francia",
+      date: "1485 to 1490",
+      medium: "Oil on panel, 73 x 52.5 cm",
+      type: "Painting",
+      ownFrame: true,
+      lead: "A young deacon kneels in a robe so red and thick it looks like enamel. The painter was a goldsmith first.",
+      facts: [
+        { k: "A goldsmith's painting", t: "Francia of Bologna trained as a goldsmith, and it shows. The red is laid on so thickly that it looks like enamel, and the yellow trim looks engraved with a tool." },
+        { k: "A very quiet martyrdom", t: "Stephen, the first Christian martyr, was stoned to death. All Francia shows of it is a few stones on the floor and thin lines of blood running from the top of his head." },
+        { k: "Signed sideways", t: "The paper label says, in Latin, that this is the vow of Vincenzo Desiderio, made by the hand of Francia. So it was a private picture, paid for by one man keeping a promise." },
+        { k: "Swapped for a Borgia", t: "In 1891 the Borghese sold a portrait of Cesare Borgia, then thought to be by Raphael, to Baron de Rothschild. This panel was one of the works that came into the collection in exchange." }
+      ],
+      look: [
+        "The paper label at lower left, with the Latin vow and Francia's name.",
+        "The stones on the floor beside him.",
+        "Thin trickles of blood from the top of his head.",
+        "One tall, thin tree against the sky.",
+        "The lake with a town on its shore, far left."
+      ]
+    },
+    zucchi: {
+      title: "Cupid and Psyche",
+      artist: "Jacopo Zucchi",
+      date: "1589",
+      medium: "Oil on canvas, 173 x 130 cm",
+      type: "Painting",
+      lead: "The second before it all goes wrong. One drop of hot oil and he's gone.",
+      facts: [
+        { k: "The story", t: "It comes from The Golden Ass by Apuleius. Psyche has never seen her lover, who only visits in the dark. Pushed by her jealous sisters, she creeps in with a lamp and a blade. A drop of hot oil falls on his shoulder, he wakes, and he flies away." },
+        { k: "A wedding picture", t: "It was very probably made for the wedding of Ferdinando I de' Medici and Christina of Lorraine in Florence in 1589. Zucchi had been Ferdinando's painter in Rome when he was still a cardinal." },
+        { k: "Signed once in his life", t: "This is the only painting Zucchi both signed and dated. He put it on Cupid's quiver." },
+        { k: "Borrowed from Michelangelo", t: "Cupid's pose recalls Michelangelo's River God, and the carved woman on the headboard recalls his Night from the Medici tombs. The lamp is an in-joke too: it was the emblem of the artists' academy in Florence that Zucchi belonged to." },
+        { k: "Two small ones nearby", t: "Zucchi's two little paintings on copper hang in the same room. In the one of coral fishers, a writer of the time claimed the nude women were portraits of the beauties of Rome." }
+      ],
+      look: [
+        "The oil lamp, held out right above him.",
+        "The curved blade in her lowered hand.",
+        "His quiver at lower right, with the signature and the date 1589.",
+        "The little brown and white spaniel in the corner.",
+        "The golden headboard: a carved woman asleep, borrowed from Michelangelo's Night.",
+        "Cupid's arrows on the bed, under her foot."
+      ]
+    },
+    lanfranco: {
+      title: "The Council of the Gods",
+      artist: "Giovanni Lanfranco",
+      date: "1624 to 1625",
+      medium: "Fresco, restored by Domenico Corvi in 1779 and 1780",
+      type: "Painting",
+      wide: true,
+      ownFrame: true,
+      lead: "The ceiling this room is named after. For 150 years it was open to the weather.",
+      facts: [
+        { k: "An outdoor ceiling", t: "Scipione Borghese ordered it for a real loggia: five big arches, no glass, looking out over the gardens. The gods of Olympus floated above people taking the air." },
+        { k: "Falling apart by 1693", t: "Open air and water seeping in from above did their work. In 1693 the head of the French Academy in Rome wrote that the ceiling was being ruined a little more every day." },
+        { k: "Walled in to save it", t: "Shortly before 1779 Asprucci filled in the arches and put in windows, to protect the fresco. That's why a closed room is still called a loggia." },
+        { k: "How much is Lanfranco?", t: "Domenico Corvi was hired to restore it. His contract told him to copy the first painter's manner and change nothing, even if he thought he could do better. 28 of the 40 grey figures holding up the frame were so far gone that he painted them new. He worked from March 1779 to September 1780 and was paid 1,950 scudi." },
+        { k: "A survivor", t: "Along with the Assumption in the chapel downstairs, this is the only painting left from the villa's first decoration in the 1600s." }
+      ],
+      look: [
+        "Jupiter in the centre, with Juno and Venus beside him.",
+        "Time with his scythe, on the left.",
+        "The pairs of grey nudes holding up the painted frame. There are 40, and every one is paint.",
+        "Over the windows: Corvi's own additions, the winds. White-bearded Boreas is winter."
+      ]
+    },
+    savoldo: {
+      title: "Tobias and the Angel",
+      artist: "Giovanni Girolamo Savoldo",
+      date: "early 1520s",
+      medium: "Oil on canvas, 120 x 160 cm",
+      type: "Painting",
+      wide: true,
+      ownFrame: true,
+      lead: "An angel in shining violet and pink tells a boy to grab a fish. The light comes from behind, so the angel glows.",
+      facts: [
+        { k: "The story", t: "It's from the Book of Tobit. Young Tobias is sent on a long journey and the archangel Raphael goes with him in disguise. At a river the angel tells him to catch a fish, and the fish will later cure his father's blindness." },
+        { k: "Sold as a Titian", t: "It came to the museum under Titian's name. The director, Giulio Cantalamessa, saw it was by Savoldo of Brescia and bought it in 1911 for 10,000 lire, a huge sum then. Nobody has doubted him since." },
+        { k: "The Titian in it is real", t: "The angel echoes one in an altarpiece Titian sent to Brescia, Savoldo's home town, in 1522. Tobias's pose comes from a soldier in the same altarpiece." },
+        { k: "Cloth like metal", t: "Savoldo was famous for fabric that shines like silver foil. Because the light falls from behind, the angel's robes catch all of it and Tobias's face stays in shadow." },
+        { k: "Also in this room", t: "Jacopo Bassano's Last Supper. Find Judas on the right holding his purse, with a cat at his feet." }
+      ],
+      look: [
+        "The fish's head poking out of the water, bottom left.",
+        "Tobias's little white dog, asleep at the foot of the rock.",
+        "The angel's hand, fingers spread, pointing down at the fish.",
+        "The silvery shine on the violet sleeve.",
+        "The far blue valley under grey clouds, top left."
+      ]
+    },
+    lamentation: {
+      title: "Lamentation over the Dead Christ",
+      artist: "Peter Paul Rubens",
+      date: "1601 to 1602",
+      medium: "Oil on canvas, 180 x 136 cm",
+      type: "Painting",
+      lead: "Rubens at about 24, new in Rome and soaking up everything he saw.",
+      facts: [
+        { k: "Labelled Van Dyck", t: "For about a hundred years it was thought to be by Van Dyck. An old note on the back says so, and so does the inventory of 1833. Rubens only got it back in 1916." },
+        { k: "A young man taking notes", t: "Christ's hanging arm comes from an ancient Roman carving of a dead hero and from Raphael's Deposition, which now hangs in Room IX. The Virgin holding her son up from behind comes from Correggio. The stone tomb is an idea from the north. He mixed all of it." },
+        { k: "Not one of Scipione's", t: "The cardinal never owned it. Camillo Borghese, the baby from the Entrance Hall ceiling, bought it in the 1810s or 1820s." },
+        { k: "Made bigger", t: "At some point the canvas was extended on all four sides, probably to fit a frame. The low viewpoint suggests it was first meant to hang high, in a church." }
+      ],
+      look: [
+        "The crown of thorns, leaning on the tomb at lower left.",
+        "Carved on the tomb: a winged child tending a small fire, a sign that the soul lives on.",
+        "Christ's hanging arm, borrowed from Raphael.",
+        "Mary Magdalene on the right, head on her hand.",
+        "The Virgin's upturned face.",
+        "Darker strips along the edges, where the canvas was made bigger."
+      ]
+    },
+    lotto: {
+      title: "Portrait of a Man",
+      artist: "Lorenzo Lotto",
+      date: "about 1530",
+      medium: "Oil on canvas, 118 x 105 cm",
+      type: "Painting",
+      ownFrame: true,
+      lead: "A big man in black with a very small skull under his hand. Nobody is sure who he is, but he's grieving.",
+      facts: [
+        { k: "Maybe Mercurio Bua", t: "The best-known theory says he's Mercurio Bua, a cavalry commander from an Albanian family who fought for Venice and settled in Treviso. Bua founded a chapel of St George there, and St George is in the window." },
+        { k: "Dressed for mourning", t: "Bua lost two wives and two children. That would explain the two wedding rings on one finger, the black clothes and the green cloth, since green was a colour of mourning then. The tiny skull may stand for a baby who died." },
+        { k: "Or maybe not", t: "Bua was born in 1478, and this man looks about 35. Some scholars think he's a different soldier altogether, perhaps one called Giorgio." },
+        { k: "Wrong names for 300 years", t: "The Borghese lists of 1693 and 1790 called it a Pordenone. Lotto's name was only attached in 1869. Later it was taken for Lotto's self-portrait, until someone pointed out that Lotto never married and this man wears a widower's rings." },
+        { k: "A traveller", t: "This picture is often lent to exhibitions abroad, so it may be away when you visit." }
+      ],
+      look: [
+        "The tiny skull among rose petals and jasmine, under his hand.",
+        "Two rings on the little finger of the other hand.",
+        "Through the window: St George on horseback, fighting the dragon.",
+        "The town in the distance, which may be Treviso.",
+        "The green cloth on the table."
       ]
     },
     antonello: {
