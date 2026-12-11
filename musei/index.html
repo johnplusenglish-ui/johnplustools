@@ -147,6 +147,23 @@ img{display:block;max-width:100%}
 .pad-b{height:calc(var(--bar) + var(--safe-b) + 14px)}
 
 /* bottom bars */
+.room{scroll-margin-top:calc(var(--safe-t) + 62px)}
+.plans{padding:26px var(--gut) calc(var(--bar) + var(--safe-b) + 34px);max-width:560px;margin:0 auto}
+.plan{margin-bottom:34px}
+.plan h2{font-size:30px;line-height:1.05}
+.plan-sub{font-size:16px;margin:2px 0 14px;color:color-mix(in srgb,var(--nero) 70%,transparent)}
+.plan svg{display:block;width:100%;height:auto;overflow:visible}
+.plan rect{fill:var(--bg,var(--bianco));stroke:var(--nero);stroke-width:.9}
+.plan .off rect{fill:#fff}
+.plan rect.open{fill:none;stroke-dasharray:1.6 1.4;stroke-width:.5}
+.plan text{text-anchor:middle;fill:var(--fg,var(--nero))}
+.plan .n{font-family:var(--display);font-size:8px;letter-spacing:.02em}
+.plan .n.sm{font-size:3.5px}
+.plan .t{font-family:var(--text,inherit);font-size:3.3px;font-weight:500}
+.plan .off text{fill:color-mix(in srgb,var(--nero) 62%,transparent)}
+.plan .door{fill:var(--nero)}
+.plan a:active rect{stroke-width:1.8}
+.plan-note{font-size:15px;color:color-mix(in srgb,var(--nero) 70%,transparent)}
 .tabs,.pn{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bianco);border-top:1.5px solid var(--nero);padding-bottom:var(--safe-b)}
 .tabs-in{display:flex;width:100%;max-width:560px;height:var(--bar)}
 .tab{flex:1;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--grey);min-width:0;position:relative}
@@ -193,6 +210,9 @@ img{display:block;max-width:100%}
 .look li{display:grid;grid-template-columns:22px minmax(0,1fr);padding:11px 0;border-top:1px solid color-mix(in srgb,var(--fg) 28%,transparent)}
 .look li:first-child{border-top:0}
 .look li::before{content:"";width:9px;height:9px;background:var(--mark);margin-top:9px}
+.look .spot{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:12px;align-items:start;width:100%;text-align:left;color:inherit;font:inherit}
+.look .spot svg{width:38px;height:38px;padding:9px;border:1px solid color-mix(in srgb,var(--fg) 45%,transparent);border-radius:6px;color:var(--mark)}
+.look .spot:active svg{background:var(--mark);color:var(--bg)}
 .end{padding:24px var(--gut) 0}
 .seen-btn{width:100%;height:56px;background:var(--nero);color:var(--bianco);font-weight:700;font-size:18px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:10px}
 .seen-btn.on{background:var(--giallo);color:var(--nero)}
@@ -213,6 +233,7 @@ img{display:block;max-width:100%}
 .viewer .scroller{position:absolute;inset:0;overflow:auto;display:flex;-webkit-overflow-scrolling:touch}
 .viewer img{margin:auto;max-width:100%;max-height:100%;flex:none}
 .viewer.big img{max-width:none;max-height:none;width:260%}
+.viewer .cap{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--nero);color:var(--bianco);padding:14px 18px calc(var(--safe-b,0px) + 16px);font-size:16px;line-height:1.4;border-top:1px solid color-mix(in srgb,var(--bianco) 35%,transparent)}
 .viewer .x{position:fixed;top:calc(var(--safe-t) + 12px);right:12px;width:44px;height:44px;border-radius:6px;background:var(--bianco);color:var(--nero);font-size:20px;z-index:2}
 
 @media (min-width:600px){ body{background:#DAD7D0} }
@@ -221,10 +242,12 @@ img{display:block;max-width:100%}
 </head>
 <body>
 <div id="app"></div>
-<div class="viewer" id="viewer"><div class="scroller"><img alt=""></div><button class="x" aria-label="Close">✕</button></div>
+<div class="viewer" id="viewer"><div class="scroller"><img alt=""></div><button class="x" aria-label="Close">✕</button><p class="cap" hidden></p></div>
 
 <script src="data/borghese-images.js"></script>
 <script src="data/borghese.js"></script>
+<script src="data/borghese-spots.js"></script>
+<script src="data/borghese-plan.js"></script>
 <script>
 (function(){
   var ROME = window.ROME, IMGS = window.ROME_IMAGES || {};
@@ -257,7 +280,7 @@ img{display:block;max-width:100%}
   function tabs(m, on){
     function t(id, label, href){ return '<a class="tab' + (on === id ? ' on' : '') + '" href="' + href + '">' + label + '</a>'; }
     return '<nav class="tabs s-' + m.stone + '"><div class="tabs-in">' +
-      t('art', 'Rooms', '#/' + m.id) + t('story', 'History', '#/' + m.id + '/~story') + t('visit', 'Your visit', '#/' + m.id + '/~visit') + '</div></nav>';
+      t('art', 'Rooms', '#/' + m.id) + t('map', 'Map', '#/' + m.id + '/~map') + t('story', 'History', '#/' + m.id + '/~story') + t('visit', 'Your visit', '#/' + m.id + '/~visit') + '</div></nav>';
   }
 
   /* ---------- home ---------- */
@@ -299,7 +322,7 @@ img{display:block;max-width:100%}
       f.rooms.forEach(function(r){
         var ids = r.works.filter(function(id){ return match(m, id); });
         if (!ids.length) return;
-        fh += '<section class="room s-' + r.stone + '"><div class="room-in"><div class="room-h' + (r.num ? '' : ' plain') + '">' +
+        fh += '<section id="room-' + r.id + '" class="room s-' + r.stone + '"><div class="room-in"><div class="room-h' + (r.num ? '' : ' plain') + '">' +
           (r.num ? '<span class="num">' + r.num + '</span>' : '') + '<span class="nm">' + esc(r.name) + '</span></div><div class="grid">';
         for (var i = 0; i < ids.length; i++){
           var w = m.works[ids[i]], cls = 'card';
@@ -335,6 +358,24 @@ img{display:block;max-width:100%}
     m.story.forEach(function(s){ h += '<div class="tl-i"><div class="yr">' + esc(s.year) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; });
     return h + '</div><div class="pad-b"></div>' + tabs(m, 'story') + '</div>';
   }
+  function mapView(m){
+    var stones = {}, counts = {};
+    m.floors.forEach(function(f){ f.rooms.forEach(function(r){ stones[r.id] = r.stone; counts[r.id] = r.works.length; }); });
+    var h = '<div class="view"><header class="head s-lapis"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>Floor plan</h1><p>' + esc(m.name) + '</p></div></header><div class="plans">';
+    ((window.ROME_PLANS || {})[m.id] || []).forEach(function(f){
+      h += '<section class="plan"><h2>' + esc(f.name) + '</h2><p class="plan-sub">' + esc(f.sub) + '</p><svg viewBox="-1 -1 102 ' + (f.door ? 88 : 80) + '" role="img" aria-label="' + esc(f.name) + ' plan">';
+      f.rooms.forEach(function(r){
+        var cx = r.x + r.w / 2, cy = r.y + r.h / 2, on = r.id && stones[r.id];
+        var box = '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '"' + (r.open ? ' class="open"' : '') + '/>';
+        var txt = r.n ? '<text class="n' + (r.s ? ' sm' : '') + '" x="' + cx + '" y="' + (cy + (r.s ? 1.6 : 2.6)) + '">' + r.n + '</text>'
+          : '<text class="t" x="' + cx + '" y="' + (cy + 1.2) + '">' + esc(r.t) + '</text>';
+        h += on ? '<a class="s-' + stones[r.id] + '" href="#/' + m.id + '/@' + r.id + '" aria-label="' + esc((r.n ? 'Room ' + r.n : r.t) + ', ' + counts[r.id] + (counts[r.id] === 1 ? ' work' : ' works')) + '">' + box + txt + '</a>' : '<g class="off">' + box + txt + '</g>';
+      });
+      if (f.door) h += '<path class="door" d="M50.5 79.5l-3 4h6z"/><text class="t" x="50.5" y="86.6">' + esc(f.door) + '</text>';
+      h += '</svg></section>';
+    });
+    return h + '<p class="plan-note">Rooms in colour have works in this guide.</p></div>' + tabs(m, 'map') + '</div>';
+  }
   function visitView(m){
     var h = '<div class="view"><header class="head s-verde"><a class="back" href="#/' + m.id + '">' + I.back + 'Rooms</a><div class="head-in"><h1>Before you go in</h1><p>' + esc(m.name) + '</p></div></header><div class="tl">';
     m.visit.forEach(function(s){ h += '<div class="tip"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; });
@@ -360,7 +401,9 @@ img{display:block;max-width:100%}
       (w.roomNote ? '<p class="meta">' + esc(w.roomNote) + '</p>' : '') + '<p class="lead">' + esc(w.lead) + '</p>';
     w.facts.forEach(function(f){ h += '<div class="fact"><h3>' + esc(f.k) + '</h3><p>' + esc(f.t) + '</p></div>'; });
     h += '</article><section class="look"><div class="look-in"><h2>Look closer</h2><ul>';
-    w.look.forEach(function(l){ h += '<li><span>' + esc(l) + '</span></li>'; });
+    var spots = pic ? ((window.ROME_SPOTS || {})[m.id] || {})[id] || [] : [];
+    w.look.forEach(function(l, i){
+      h += spots[i] ? '<li><button class="spot" data-spot="' + i + '" aria-label="Zoom in: ' + esc(l) + '"><span>' + esc(l) + '</span>' + I.zoom + '</button></li>' : '<li><span>' + esc(l) + '</span></li>'; });
     h += '</ul></div></section><div class="end"><button class="seen-btn' + (seen ? ' on' : '') + '" id="seenb">' + seenLabel(seen) + '</button>' +
       (pic ? '<p class="credit">Photo: ' + esc(pic.by) + ', ' + esc(pic.lic) + ', via <a href="' + esc(pic.page) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>' : '') +
       '</div><div class="pad-b"></div><nav class="pn"><div class="pn-in">' +
@@ -382,6 +425,8 @@ img{display:block;max-width:100%}
     else if (!p[1]){ html = museumView(m); title = m.name; }
     else if (p[1] === '~story'){ html = storyView(m); title = m.name; }
     else if (p[1] === '~visit'){ html = visitView(m); title = m.name; }
+    else if (p[1] === '~map'){ html = mapView(m); title = m.name; }
+    else if (p[1].charAt(0) === '@'){ state.filter = 'all'; html = museumView(m); title = m.name; }
     else if (m.works[p[1]]){ html = workView(m, p[1]); title = m.works[p[1]].title; }
     else { html = museumView(m); }
     app.innerHTML = html;
@@ -389,6 +434,7 @@ img{display:block;max-width:100%}
     var isList = m && m.ready && !p[1];
     window.scrollTo(0, isList ? (state.scroll[hash] || 0) : 0);
     bind(m, p[1]);
+    if (m && p[1] && p[1].charAt(0) === '@'){ var sec = document.getElementById('room-' + p[1].slice(1)); if (sec) sec.scrollIntoView(); }
   }
   function bind(m, sub){
     var chips = document.getElementById('chips');
@@ -404,21 +450,31 @@ img{display:block;max-width:100%}
     if (sb) sb.addEventListener('click', function(){ var on = toggleSeen(m.id, sub); sb.classList.toggle('on', on); sb.innerHTML = seenLabel(on); });
     var piece = document.getElementById('piece'), zb = document.getElementById('zoomb');
     function open(){ var o = img(m, sub); if (o) openViewer(o.src, o.big, m.works[sub].title); }
+    Array.prototype.forEach.call(app.querySelectorAll('.spot'), function(b){ b.addEventListener('click', function(){
+      var o = img(m, sub), i = +b.getAttribute('data-spot'), sp = ((window.ROME_SPOTS || {})[m.id] || {})[sub][i];
+      if (o) openViewer(o.src, o.big, m.works[sub].title, { x: sp[0] / 100, y: sp[1] / 100, z: sp[2], w: o.w, h: o.h }, m.works[sub].look[i]); }); });
     if (piece) piece.addEventListener('click', open);
     if (zb) zb.addEventListener('click', open);
   }
 
   /* ---------- zoom viewer ---------- */
   var viewer = document.getElementById('viewer'), vimg = viewer.querySelector('img'), vscroll = viewer.querySelector('.scroller');
-  function openViewer(src, big, alt){ vimg.src = src; vimg.alt = alt;
+  var vcap = viewer.querySelector('.cap');
+  function unzoom(){ viewer.classList.remove('big'); vimg.style.width = vimg.style.height = ''; }
+  function openViewer(src, big, alt, spot, cap){ vimg.src = src; vimg.alt = alt;
     if (big){ var hi = new Image(); hi.onload = function(){ if (viewer.classList.contains('open') && vimg.getAttribute('src') === src) vimg.src = big; }; hi.src = big; }
-    viewer.classList.remove('big'); viewer.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    unzoom(); vcap.textContent = cap || ''; vcap.hidden = !cap;
+    viewer.classList.add('open'); document.body.style.overflow = 'hidden';
+    if (spot){ var vw = vscroll.clientWidth, vh = vscroll.clientHeight, f = Math.min(vw / spot.w, vh / spot.h) * spot.z, W = spot.w * f, H = spot.h * f;
+      viewer.classList.add('big'); vimg.style.width = W + 'px'; vimg.style.height = H + 'px';
+      vscroll.scrollLeft = W * spot.x - vw / 2; vscroll.scrollTop = H * spot.y - vh / 2; } }
   function closeViewer(){ viewer.classList.remove('open'); document.body.style.overflow = ''; }
   viewer.querySelector('.x').addEventListener('click', closeViewer);
   vimg.addEventListener('click', function(e){
     var r = vimg.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    var big = viewer.classList.toggle('big');
-    if (big){ vscroll.scrollLeft = vimg.offsetWidth * fx - window.innerWidth / 2; vscroll.scrollTop = vimg.offsetHeight * fy - window.innerHeight / 2; }
+    if (viewer.classList.contains('big')){ unzoom(); return; }
+    viewer.classList.add('big');
+    vscroll.scrollLeft = vimg.offsetWidth * fx - window.innerWidth / 2; vscroll.scrollTop = vimg.offsetHeight * fy - window.innerHeight / 2;
   });
   vscroll.addEventListener('click', function(e){ if (e.target === vscroll) closeViewer(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeViewer(); });
