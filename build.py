@@ -2659,6 +2659,14 @@ def home_page():
 {cards}
       </div>
 
+      <a class="tools-callout" href="/ai-tools/">
+        <span class="tools-callout-icon">{GRID}</span>
+        <span class="tools-callout-text">
+          <span class="tools-callout-title">AI tools and exam sites</span><br>
+          <span class="tools-callout-sub">Pictures, prices and age limits for teachers and students</span>
+        </span>
+      </a>
+
       <a class="tools-callout" href="/all-tools">
         <span class="tools-callout-icon">{GRID}</span>
         <span class="tools-callout-text">
