@@ -591,21 +591,35 @@ async function samples(blob) { /* any audio in, 16 kHz mono out */
   for (let i = 0; i < o.length; i++) o[i] = (l[i] + r[i]) / 2;
   return o;
 }
-/* Cut at the quietest moments, 28 seconds at most, and skip silence:
-   the model invents words when it is given nothing to hear. */
+/* Squeeze every pause to a fifth of a second, then send up to 27 seconds at a time.
+   Thinking pauses otherwise become full stops and stray capitals, and the model
+   invents words in silence. Long recordings split at the longest nearby pause. */
 function cut(a) {
-  const F = 800, n = Math.ceil(a.length / F), loud = new Float32Array(n); /* 50 ms steps */
-  for (let i = 0; i < n; i++) { let s = 0, e = Math.min(a.length, (i + 1) * F); for (let j = i * F; j < e; j++) s += a[j] * a[j]; loud[i] = Math.sqrt(s / (e - i * F)); }
-  const order = Array.from(loud).sort((x, y) => x - y), top = order[Math.floor(n * .95)] || 0, floor = Math.max(.0015, Math.min(order[Math.floor(n * .1)] * 2.5, top * .15));
-  const out = []; let i = 0, gap = 0;
-  while (i < n) {
-    if (loud[i] <= floor) { i++; gap++; continue; }
-    let end = i, quiet = 0, j = i;
-    for (; j < n && j - i < 560; j++) { if (loud[j] > floor) { end = j; quiet = 0; } else if (++quiet >= 40) break; }
-    if (j - i >= 560) { let q = i + 360; for (let x = q; x < i + 560; x++) if (loud[x] < loud[q]) q = x; end = q; }
-    if (end - i >= 4) { out.push({ from: Math.max(0, i - 4) * F, to: Math.min(a.length, (end + 5) * F), para: gap >= 40 && out.length > 0 }); gap = 0; }
-    i = end + 1;
+  const F = 320, n = Math.floor(a.length / F), loud = new Float32Array(n), ROOM = 10, MAX = 1350, spans = []; /* 20 ms steps */
+  for (let i = 0; i < n; i++) { let s = 0; for (let j = i * F; j < (i + 1) * F; j++) s += a[j] * a[j]; loud[i] = Math.sqrt(s / F); }
+  const o = Array.from(loud).sort((x, y) => x - y), top = o[Math.floor(n * .95)] || 0, floor = Math.max(.0015, Math.min(o[Math.floor(n * .1)] * 2.5, top * .12));
+  let last = 0;
+  for (let i = 0; i < n;) {
+    if (loud[i] <= floor) { i++; continue; }
+    let e = i; for (let j = i; j < n && j - e <= 15; j++) if (loud[j] > floor) e = j;
+    if (e - i >= 3) {
+      const start = Math.max(last, i - 5), to = Math.min(n, e + 8), gap = spans.length ? start - last : 0;
+      let from = start - Math.min(gap, ROOM);
+      while (to - from > 1300) { let q = from + 900; for (let x = q; x < from + 1300; x++) if (loud[x] < loud[q]) q = x; spans.push({ from, to: q, gap: from < start ? gap : 0 }); from = q; }
+      spans.push({ from, to, gap: from <= start ? gap : 0 }); last = to;
+    }
+    i = e + 1;
   }
+  const out = [], len = l => l.reduce((t, s) => t + s.to - s.from, 0); let now = [], para = false;
+  const send = l => { const p = new Float32Array(len(l) * F); let at = 0; for (const s of l) { p.set(a.subarray(s.from * F, s.to * F), at); at += (s.to - s.from) * F; } out.push({ audio: p, para }); };
+  for (const s of spans) {
+    now.push(s);
+    while (len(now) > MAX && now.length > 1) {
+      let best = now.length - 1; for (let k = best, t = len(now); k > 0; k--) { t -= now[k].to - now[k].from; if (t < MAX * .55) break; if (t <= MAX && (len(now.slice(0, best)) > MAX || now[k].gap > now[best].gap)) best = k; }
+      send(now.slice(0, best)); para = now[best].gap >= 50; now = now.slice(best);
+    }
+  }
+  if (now.length) send(now);
   return out;
 }
 function tidy(s) {
@@ -622,7 +636,7 @@ async function run(n) {
     catch (e) { if (model === 'base') throw e; model = 'base'; await ask({ type: 'load' }); }
     for (let i = 0; i < bits.length; i++) {
       progress(n, 'Turning it into text', i / bits.length);
-      const piece = a.slice(bits[i].from, bits[i].to), t = tidy(await ask({ type: 'text', audio: piece }, [piece.buffer]));
+      const piece = bits[i].audio, t = tidy(await ask({ type: 'text', audio: piece }, [piece.buffer]));
       if (t) text += (text ? (bits[i].para && /[.!?]$/.test(text) ? '\n\n' : ' ') : '') + t;
     }
     if (me !== who) return;
