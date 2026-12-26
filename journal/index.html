@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8fafc">
+<meta name="apple-mobile-web-app-title" content="Journal">
+<title>Journal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310243e'/%3E%3Cpath d='M10 8h12v16H10z' fill='white'/%3E%3Cpath d='M13 13h6M13 17h6' stroke='%2310243e' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#f8fafc;--card:#fff;--ink:#10243e;--muted:#5b6b80;--line:#dfe6ee;--wash:#eaf0f6;
+  --morning:#f5a800;--evening:#2f6fed;--creative:#8b5cf6;--rec:#e5383b;--danger:#b4232a;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;font-size:1rem;line-height:1.5;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+h1,h2,.date,.cal-month{font-family:Outfit,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--evening);outline-offset:2px}
+svg{flex:none}
+.link{color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 .25rem;font-size:.95rem}
+.link:hover{color:var(--ink)}
+.btn{min-height:48px;padding:0 1.2rem;border-radius:8px;background:var(--ink);color:#fff;font-weight:500;transition:opacity .12s ease-out}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.quiet{background:var(--wash);color:var(--ink)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+
+/* sign in */
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:2rem 1.25rem}
+.gate form{width:100%;max-width:360px}
+.gate h1{font-size:2.1rem;line-height:1.15;margin-bottom:1.75rem;overflow-wrap:anywhere}
+.field{display:block;margin-bottom:1rem}
+.field span{display:block;font-size:.95rem;font-weight:500;margin-bottom:.35rem}
+.field input{width:100%;height:50px;padding:0 .9rem;background:var(--card);border:1px solid #b9c5d3;border-radius:8px;font-size:1.05rem}
+.check{display:flex;align-items:center;gap:.6rem;min-height:44px;margin-bottom:.75rem;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+.gate .btn{width:100%}
+.gate .foot{margin-top:.75rem;display:flex;justify-content:space-between;gap:1rem}
+.msg{font-size:.95rem;margin:.85rem 0 0;color:var(--muted)}
+.msg:empty{display:none}
+.msg.bad{color:var(--danger)}
+
+/* app */
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1.25rem,3vw,2.5rem);border-bottom:1px solid var(--line)}
+header h1{font-size:1.25rem;min-width:0;overflow-wrap:anywhere}
+header nav{display:flex;gap:.25rem}
+header nav button{white-space:nowrap;min-height:44px;padding:0 .75rem;border-radius:8px;font-size:.95rem;color:var(--muted);transition:color .12s ease-out,background-color .12s ease-out}
+header nav button:hover{color:var(--ink);background:var(--wash)}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);max-width:1200px;margin:0 auto}
+aside{padding:2rem 1.5rem 2rem clamp(1.25rem,3vw,2.5rem)}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.cal-month{font-size:1.05rem}
+.arrow{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;color:var(--muted);transition:background-color .12s ease-out,color .12s ease-out}
+.arrow:hover{background:var(--wash);color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cal .dow{font-size:.8rem;color:var(--muted);padding:.35rem 0}
+.cal button{height:44px;border-radius:8px;position:relative;font-size:.95rem;padding-bottom:6px;font-variant-numeric:tabular-nums;transition:background-color .12s ease-out}
+.cal button:hover{background:var(--wash)}
+.cal .today{font-weight:700;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cal .on,.cal .on:hover{background:var(--ink);color:#fff}
+.dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:3px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--c)}
+.on .dot{background:#fff}
+.morning{--c:var(--morning)}.evening{--c:var(--evening)}.creative{--c:var(--creative)}
+main{padding:2rem clamp(1.25rem,3vw,2.5rem) 9rem;min-width:0}
+.dayhead{display:flex;align-items:center;gap:.25rem;margin-bottom:1.25rem}
+.date{font-size:clamp(1.45rem,1.1rem + 1.6vw,2.1rem);line-height:1.2;flex:1;min-width:0}
+#calBtn{display:none}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem 1.1rem;margin-bottom:1rem}
+.slot:focus-within{border-color:var(--ink)}
+.slothead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.35rem}
+.slot h2{font-size:1.1rem;display:flex;align-items:center;gap:.55rem}
+.slot h2::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mic{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:8px;background:var(--wash);font-weight:500;transition:background-color .12s ease-out}
+.mic:hover{background:#dbe5ef}
+.mic:disabled{opacity:.45;cursor:default}
+.mic svg{color:var(--rec)}
+textarea{display:block;width:100%;border:0;outline:0;background:none;resize:none;overflow:hidden;font-size:1.1rem;line-height:1.7;min-height:3.7rem}
+textarea:focus-visible{outline:0}
+textarea::placeholder{color:#66758a}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .9rem;border-top:1px solid var(--line);margin-top:.75rem;padding-top:.5rem;font-size:.95rem;color:var(--muted)}
+.note .bar{flex-basis:100%;height:4px;border-radius:2px;background:var(--wash);overflow:hidden}
+.note .bar i{display:block;height:100%;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform .2s ease-out}
+.note audio{height:40px;width:min(100%,300px)}
+
+/* recording bar */
+.recbar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;padding:.9rem max(1.25rem,env(safe-area-inset-left)) calc(.9rem + env(safe-area-inset-bottom));animation:fadeUp .3s var(--ease)}
+.recbar>div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:1rem}
+.recbar .what{flex:1;min-width:0}
+.recbar b{font-weight:600;font-variant-numeric:tabular-nums;font-size:1.2rem;display:block}
+.recbar small{font-size:.9rem;color:#c9d5e3}
+.level{width:clamp(40px,14vw,120px);height:8px;border-radius:4px;background:#2b415f;overflow:hidden}
+.level i{display:block;height:100%;background:#ff7d7f;transform-origin:left;transform:scaleX(0)}
+.recbar .stop{background:#fff;color:var(--ink);min-height:52px}
+.recbar .cancel{color:#fff;min-height:52px;padding:0 .5rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* all entries */
+#all{max-width:760px;margin:0 auto;padding:2rem 1.25rem 6rem}
+#all h2{font-size:1.4rem;margin-bottom:.75rem}
+#all section{padding-bottom:1.5rem;margin-bottom:1.75rem;border-bottom:1px solid var(--line)}
+#all button.entry{display:block;width:100%;text-align:left;border-radius:8px;padding:.6rem;margin:0 -.6rem .4rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.05rem;line-height:1.7;transition:background-color .12s ease-out}
+#all button.entry:hover{background:var(--wash)}
+#all .lab{display:flex;align-items:center;gap:.45rem;font-size:.95rem;font-weight:600}
+#all .lab::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+#status{position:fixed;right:1.25rem;bottom:1.1rem;font-size:.95rem;color:var(--muted);background:var(--bg);padding:.25rem .6rem;border-radius:6px;opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+#status.show{opacity:1}
+#status.bad{color:#fff;background:var(--danger)}
+dialog{margin:auto;border:0;border-radius:12px;padding:1.5rem;width:min(calc(100vw - 2.5rem),440px);color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(16,36,62,.45)}
+dialog h2{font-size:1.35rem;margin-bottom:.75rem}
+dialog p{margin-bottom:1rem}
+dialog hr{border:0;border-top:1px solid var(--line);margin:1.25rem 0}
+
+@media (max-width:860px){
+  .layout{display:block}
+  aside{padding:1rem 1.25rem 0;max-width:460px;margin:0 auto}
+  aside:not(.open){display:none}
+  #calBtn{display:grid}
+  main{padding-top:1.25rem}
+  .slot{padding:.85rem 1rem 1rem}
+  header{padding-top:.5rem;padding-bottom:.5rem}
+  header{gap:.5rem}
+  header h1{font-size:1.05rem}
+  header nav{gap:0;margin-right:-.4rem}
+  header nav button{padding:0 .4rem}
+}
+@media (min-width:1700px){html{font-size:112.5%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <form id="signin" autocomplete="on">
+    <h1 id="hello">Journal</h1>
+    <label class="field" id="nameField"><span>Name</span><input id="name" name="username" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="60"></label>
+    <label class="field"><span>Password</span><input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+    <label class="field" id="pw2Field" hidden><span>Password again</span><input id="pw2" type="password" autocomplete="new-password"></label>
+    <label class="check"><input type="checkbox" id="stay" checked> Keep me signed in on this device</label>
+    <button class="btn" id="go">Sign in</button>
+    <p class="msg" id="gateMsg" role="status"></p>
+    <div class="foot"><button type="button" class="link" id="notMe" hidden>Use another name</button></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1 id="greet">Journal</h1>
+    <nav><button id="allBtn">All entries</button><button id="backupBtn">Backup</button><button id="lockBtn">Lock</button></nav>
+  </header>
+  <div class="layout" id="dayView">
+    <aside id="aside">
+      <div class="cal-nav">
+        <button class="arrow" id="prevM" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="cal-month" id="month"></div>
+        <button class="arrow" id="nextM" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <button class="link" id="todayBtn">Go to today</button>
+    </aside>
+    <main>
+      <div class="dayhead">
+        <div class="date" id="date"></div>
+        <button class="arrow" id="calBtn" aria-label="Calendar" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+        <button class="arrow" id="prevD" aria-label="Previous day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="arrow" id="nextD" aria-label="Next day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div id="slots"></div>
+    </main>
+  </div>
+  <div id="all" hidden></div>
+</div>
+
+<div class="recbar" id="recbar" hidden><div>
+  <div class="what"><b id="recTime" role="timer">0:00</b><small id="recFor"></small></div>
+  <div class="level" aria-hidden="true"><i id="level"></i></div>
+  <button class="cancel" id="recCancel">Cancel</button>
+  <button class="btn stop" id="recStop">Stop</button>
+</div></div>
+
+<div id="status" role="status"></div>
+
+<dialog id="backup">
+  <h2>Backup</h2>
+  <p id="where"></p>
+  <button class="btn" id="save">Save a backup file</button>
+  <hr>
+  <form id="restore">
+    <p>Bring in a backup, including one from the old journal. Nothing here is replaced.</p>
+    <label class="field"><span>Backup file</span><input id="rFile" type="file" accept=".json,application/json" required style="padding:.7rem .9rem;height:auto;font-size:1rem"></label>
+    <label class="field"><span>Password for that backup</span><input id="rPw" type="password" autocomplete="off" required></label>
+    <div class="row"><button class="btn" id="rGo">Bring it in</button><button type="button" class="btn quiet" id="closeBackup">Close</button></div>
+    <p class="msg" id="rMsg" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+(function () {
+'use strict';
+/* ---------------------------------------------------------------
+   Everything is locked with a key made from the name and password.
+   It lives in IndexedDB, NOT localStorage, on purpose: the lesson
+   pages on this site have a Cloud Save that copies every localStorage
+   key to a table anyone can read.
+   --------------------------------------------------------------- */
+const CLOUD = 'https://uovqsqnxcgvefxpxntcj.supabase.co/rest/v1/rpc/';
+const CLOUD_KEY = 'sb_publishable_VTOzRUebaH_xQAs4wngfug_jCVCeCFB';
+const ITER = 600000;
+const SLOTS = [
+  { id: 'morning', name: 'Morning', ask: 'How are you starting the day?' },
+  { id: 'evening', name: 'Evening', ask: 'How did the day go?' },
+  { id: 'creative', name: 'Creative writing', ask: 'A scene, an observation, a memory.' }
+];
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+/* ---------- small helpers ---------- */
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const sha = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); return btoa(s); }
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const fromYmd = s => { const p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const longDate = (d, tight) => d.toLocaleDateString('en-IE', Object.assign({ weekday: 'long', day: 'numeric', month: tight ? 'short' : 'long' }, d.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }));
+const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function el(tag, props, ...kids) { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids); return n; }
+let statusTimer;
+function status(text, bad) {
+  const s = $('status'); s.textContent = text; s.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(statusTimer); if (!bad) statusTimer = setTimeout(() => { s.className = ''; }, 1200);
+}
+
+/* ---------- storage on this device ---------- */
+let dbp;
+function db() {
+  return dbp = dbp || new Promise((ok, no) => {
+    const r = indexedDB.open('jpt_private_journal', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('kv'); r.result.createObjectStore('audio', { keyPath: 'id' }); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+async function idb(store, mode, fn) {
+  const d = await db();
+  return new Promise((ok, no) => {
+    const t = d.transaction(store, mode), r = fn(t.objectStore(store));
+    t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error);
+  });
+}
+const get = k => idb('kv', 'readonly', s => s.get(k));
+const put = (k, v) => idb('kv', 'readwrite', s => s.put(v, k));
+const del = k => idb('kv', 'readwrite', s => s.delete(k));
+
+/* ---------- locking and unlocking ---------- */
+async function keysFor(name, pw) {
+  const clean = name.trim().toLowerCase().normalize('NFC');
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: ITER, salt: enc.encode('jpt-journal-v1:' + clean) }, base, 512);
+  return {
+    id: await sha('jpt-journal-id:' + clean),
+    key: await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']),
+    token: hex(bits.slice(32))
+  };
+}
+async function seal(key, bytes) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return { iv, ct: new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) };
+}
+const open = async (key, box) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: box.iv }, key, box.ct);
+async function sealJson(key, obj) { const b = await seal(key, enc.encode(JSON.stringify(obj))); return { iv: b64(b.iv), ct: b64(b.ct) }; }
+const openJson = async (key, p) => JSON.parse(dec.decode(await open(key, { iv: fromB64(p.iv), ct: fromB64(p.ct) })));
+
+/* ---------- the copy in the cloud (already locked when it leaves) ---------- */
+async function cloud(fn, body) {
+  const r = await fetch(CLOUD + fn, { method: 'POST', headers: { apikey: CLOUD_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (r.status === 404) return { status: 'off' };
+  if (!r.ok) throw new Error('cloud ' + r.status);
+  return r.json();
+}
+
+/* ---------- state ----------
+   entries: { '2026-12-26': { morning, evening, creative, t: { morning: ms, ... } } }
+   base:    the edit times both sides agreed on at the last sync */
+let me = null, entries = {}, base = {}, rev = 0, stamp = '', day = ymd(new Date()), view = new Date(), sync = 'unknown';
+
+const timesOf = e => { const o = {}; for (const k in e) if (e[k].t) o[k] = Object.assign({}, e[k].t); return o; };
+/* Newest wins. If both devices changed the same box, keep both texts. */
+function merge(a, b, agreed) {
+  const out = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[k] || {}, y = b[k] || {}, r = out[k] = { t: {} };
+    for (const { id } of SLOTS) {
+      const xt = (x.t || {})[id] || 0, yt = (y.t || {})[id] || 0, was = agreed && ((agreed[k] || {})[id] || 0);
+      const xs = x[id] || '', ys = y[id] || '';
+      let text = xt >= yt ? xs : ys, t = Math.max(xt, yt);
+      if (agreed && xt > was && yt > was && xs !== ys) { const j = joined(xs, ys); if (j !== text) { text = j; t = Date.now(); } }
+      if (t) { r[id] = text; r.t[id] = t; }
+    }
+  }
+  return out;
+}
+const joined = (a, b) => a.includes(b) ? a : b.includes(a) ? b : a.trimEnd() + '\n\n' + b.trimStart();
+const filled = k => entries[k] ? SLOTS.filter(s => (entries[k][s.id] || '').trim()) : [];
+function setText(k, slot, text) {
+  const e = entries[k] = entries[k] || { t: {} };
+  e.t = e.t || {}; e[slot] = text; e.t[slot] = Date.now();
+}
+
+/* ---------- saving ---------- */
+let saveTimer, syncTimer, queue = Promise.resolve();
+const inTurn = fn => (queue = queue.then(() => navigator.locks ? navigator.locks.request('jpt-journal', fn) : fn()).catch(e => { console.error(e); status('Not saved. Keep this page open.', true); }));
+function changed() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 400); }
+function saveNow() {
+  clearTimeout(saveTimer); saveTimer = null;
+  return inTurn(async () => {
+    if (!me) return;
+    await writeLocal(); drawCal(); status('Saved');
+    clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500);
+  });
+}
+async function writeLocal() {
+  const who = me, had = await get('j:' + who.id);
+  if (had && had.stamp !== stamp) { /* another tab wrote since we last looked */
+    const other = await openJson(who.key, had.box);
+    entries = merge(entries, other.entries); if (had.rev > rev) { rev = had.rev; base = other.base; }
+    drawDay(true);
+  }
+  const mark = Math.random().toString(36).slice(2);
+  const box = await sealJson(who.key, { entries, base });
+  await put('j:' + who.id, { name: who.name, box, rev, stamp: mark }); stamp = mark;
+}
+function syncNow() {
+  return inTurn(async () => {
+    if (!me) return;
+    const who = me;
+    try {
+      for (let i = 0; i < 4; i++) {
+        const got = await cloud('journal_load', { p_id: who.id, p_token: who.token });
+        if (got.status === 'off') { sync = 'off'; return; }
+        if (got.status === 'wrong') { sync = 'wrong'; return; }
+        if (got.status === 'ok' && got.rev !== rev) {
+          const theirs = await openJson(who.key, got.data);
+          if (me !== who) return;
+          entries = merge(entries, theirs, base); base = timesOf(theirs); rev = got.rev;
+          drawDay(true); drawCal(); await writeLocal();
+        } else if (got.status === 'none') { rev = 0; base = {}; }
+        const now = timesOf(entries);
+        if (got.status === 'ok' && JSON.stringify(sorted(now)) === JSON.stringify(sorted(base))) { sync = 'on'; return; }
+        const sent = await cloud('journal_save', { p_id: who.id, p_token: who.token, p_rev: rev, p_data: await sealJson(who.key, entries) });
+        if (me !== who) return;
+        if (sent.status === 'ok') { rev = sent.rev; base = now; sync = 'on'; await writeLocal(); return; }
+        if (sent.status !== 'conflict') throw new Error(sent.status);
+      }
+    } catch (e) { sync = 'offline'; console.warn(e); }
+  });
+}
+const sorted = o => Object.keys(o).sort().map(k => [k, SLOTS.map(s => o[k][s.id] || 0)]).filter(p => p[1].some(Boolean));
+
+/* ---------- signing in ---------- */
+let known = '', making = false;
+function gate(name) {
+  known = name || ''; making = false;
+  $('app').hidden = true; $('gate').hidden = false;
+  $('hello').textContent = known ? 'Welcome back, ' + known : 'Journal';
+  $('name').value = known; $('nameField').hidden = !!known; $('notMe').hidden = !known;
+  $('pw').value = $('pw2').value = ''; $('pw2Field').hidden = true; $('go').textContent = 'Sign in'; say('');
+  (known ? $('pw') : $('name')).focus();
+}
+function say(t, bad) { $('gateMsg').textContent = t; $('gateMsg').className = 'msg' + (bad ? ' bad' : ''); }
+$('notMe').onclick = () => gate('');
+$('name').oninput = $('pw').oninput = () => { if (making) { making = false; $('pw2Field').hidden = true; $('go').textContent = 'Sign in'; say(''); } };
+$('signin').onsubmit = async e => {
+  e.preventDefault();
+  const typed = $('name').value.trim(), name = typed.charAt(0).toUpperCase() + typed.slice(1), pw = $('pw').value;
+  if (!name) return;
+  $('go').disabled = true; if (!making) say('Opening');
+  try {
+    const k = await keysFor(name, pw), local = await get('j:' + k.id);
+    let start = null;
+    if (local) {
+      try { const o = await openJson(k.key, local.box); start = { entries: o.entries, base: o.base, rev: local.rev, stamp: local.stamp, name: local.name }; }
+      catch (_) { return say('That password isn’t right.', true); }
+    } else {
+      let got;
+      try { got = await cloud('journal_load', { p_id: k.id, p_token: k.token }); }
+      catch (_) { return say('Can’t check for your journal right now. Try again when you’re online.', true); }
+      if (got.status === 'wrong') return say('That password isn’t right.', true);
+      if (got.status === 'ok') { const o = await openJson(k.key, got.data); start = { entries: o, base: timesOf(o), rev: got.rev, stamp: '', name }; }
+      else {
+        if (!making) {
+          if (pw.length < 8) return say('A new journal needs a password of 8 characters or more.', true);
+          making = true; $('pw2Field').hidden = false; $('go').textContent = 'Start my journal'; $('pw2').focus();
+          return say('There’s no journal for ' + name + ' yet. To start one, type the password again. It can’t be reset, so keep it somewhere safe.');
+        }
+        if ($('pw2').value !== pw) return say('The two passwords don’t match.', true);
+        start = { entries: {}, base: {}, rev: 0, stamp: '', name };
+      }
+    }
+    k.name = start.name;
+    await put('lastName', k.name);
+    if ($('stay').checked) await put('session', k); else await del('session');
+    await enter(k, start);
+  } catch (err) { console.error(err); say('Something went wrong. ' + err.message, true); }
+  finally { $('go').disabled = false; }
+};
+async function enter(k, start) {
+  me = k; entries = start.entries; base = start.base || {}; rev = start.rev || 0; stamp = start.stamp || '';
+  day = ymd(new Date()); view = new Date();
+  $('pw').value = $('pw2').value = '';
+  const h = new Date().getHours();
+  $('greet').textContent = (h < 12 ? 'Good morning, ' : h < 18 ? 'Good afternoon, ' : 'Good evening, ') + me.name;
+  $('gate').hidden = true; $('app').hidden = false; showAll(false); drawCal(); drawDay();
+  await inTurn(writeLocal); syncNow(); listWaiting();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+$('lockBtn').onclick = async () => {
+  if (rec) await stopRec(true);
+  if (saveTimer) await saveNow();
+  const name = me.name;
+  await queue; await del('session');
+  me = null; entries = {}; base = {}; rev = 0; stamp = ''; notes = {};
+  $('all').replaceChildren(); $('slots').replaceChildren();
+  gate(name);
+};
+
+/* ---------- calendar ---------- */
+function drawCal() {
+  $('month').textContent = view.toLocaleDateString('en-IE', { month: 'long', year: 'numeric' });
+  const y = view.getFullYear(), m = view.getMonth(), today = ymd(new Date()), c = $('cal');
+  c.replaceChildren(...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => el('div', { className: 'dow', textContent: d })));
+  for (let d = 1, n = new Date(y, m + 1, 0).getDate(); d <= n; d++) {
+    const date = new Date(y, m, d), k = ymd(date), has = filled(k);
+    const b = el('button', { textContent: d, className: (k === today ? 'today ' : '') + (k === day ? 'on' : '') });
+    b.setAttribute('aria-label', longDate(date) + (has.length ? ', written' : ''));
+    if (k === day) b.setAttribute('aria-current', 'date');
+    if (d === 1) b.style.gridColumnStart = (date.getDay() + 6) % 7 + 1;
+    if (has.length) b.append(el('span', { className: 'dots' }, ...has.map(s => el('i', { className: 'dot ' + s.id }))));
+    b.onclick = () => goTo(k);
+    c.append(b);
+  }
+}
+function goTo(k) { if (saveTimer) saveNow(); day = k; view = fromYmd(k); setCal(false); showAll(false); drawCal(); drawDay(); }
+const step = n => { const d = fromYmd(day); d.setDate(d.getDate() + n); goTo(ymd(d)); };
+const month = n => { view = new Date(view.getFullYear(), view.getMonth() + n, 1); drawCal(); };
+const setCal = on => { $('aside').classList.toggle('open', on); $('calBtn').setAttribute('aria-expanded', on); };
+$('prevM').onclick = () => month(-1); $('nextM').onclick = () => month(1);
+$('prevD').onclick = () => step(-1); $('nextD').onclick = () => step(1);
+$('todayBtn').onclick = () => goTo(ymd(new Date()));
+$('calBtn').onclick = () => setCal(!$('aside').classList.contains('open'));
+
+/* ---------- one day ---------- */
+const MIC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+let notes = {}; /* recordings being worked on, by id */
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function drawDay(soft) {
+  if (!me) return;
+  if (soft && $('slots').dataset.day === day) { /* text arrived from elsewhere: leave the cursor alone */
+    SLOTS.forEach(s => { const t = $('t-' + s.id), v = (entries[day] || {})[s.id] || ''; if (t.value !== v) { const p = t.selectionStart; t.value = v; if (document.activeElement === t) t.setSelectionRange(p, p); grow(t); } });
+    return;
+  }
+  $('todayBtn').hidden = day === ymd(new Date());
+  $('slots').dataset.day = day; $('date').textContent = longDate(fromYmd(day), innerWidth < 480);
+  $('slots').replaceChildren(...SLOTS.map(s => {
+    const t = el('textarea', { id: 't-' + s.id, placeholder: s.ask, value: (entries[day] || {})[s.id] || '', rows: 1 });
+    t.setAttribute('aria-label', s.name);
+    const k = day;
+    t.oninput = () => { setText(k, s.id, t.value); grow(t); changed(); };
+    const mic = el('button', { className: 'mic', innerHTML: MIC + 'Record', disabled: !!rec, onclick: () => startRec(k, s) });
+    mic.setAttribute('aria-label', 'Record for ' + s.name);
+    return el('section', { className: 'slot ' + s.id }, el('div', { className: 'slothead' }, el('h2', { textContent: s.name }), mic), t, el('div', { id: 'n-' + s.id }));
+  }));
+  SLOTS.forEach(s => grow($('t-' + s.id)));
+  drawNotes();
+}
+addEventListener('resize', () => { if (me) SLOTS.forEach(s => { const t = $('t-' + s.id); if (t) grow(t); }); });
+if (document.fonts) document.fonts.ready.then(() => dispatchEvent(new Event('resize')));
+
+/* ---------- recording ---------- */
+let rec = null;
+async function startRec(k, slot) {
+  if (rec) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) return status('This browser can’t record.', true);
+  rec = { k, slot, parts: [], keep: true }; micButtons();
+  try { rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) {
+    rec = null; micButtons();
+    return status(e.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it for this site in your browser settings.' : 'No microphone found.', true);
+  }
+  $('status').className = '';
+  const r = rec, type = ['audio/webm;codecs=opus', 'audio/mp4'].find(t => MediaRecorder.isTypeSupported(t));
+  r.mr = new MediaRecorder(r.stream, type ? { mimeType: type, audioBitsPerSecond: 64000 } : {});
+  r.mr.ondataavailable = e => { if (e.data.size) r.parts.push(e.data); };
+  r.done = new Promise(ok => { r.mr.onstop = async () => {
+    cancelAnimationFrame(r.raf); clearInterval(r.tick); r.stream.getTracks().forEach(t => t.stop());
+    if (r.ctx) r.ctx.close(); if (r.lock) r.lock.release().catch(() => {});
+    rec = null; $('recbar').hidden = true; micButtons();
+    if (r.keep && r.parts.length) await keepRec(r, new Blob(r.parts, { type: r.mr.mimeType }));
+    ok();
+  }; });
+  r.mr.start(1000); r.from = Date.now();
+  $('recFor').textContent = slot.name + ', ' + fromYmd(k).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' });
+  $('recTime').textContent = '0:00'; $('recbar').hidden = false; $('recStop').focus({ preventScroll: true });
+  r.tick = setInterval(() => { $('recTime').textContent = clock((Date.now() - r.from) / 1000); }, 250);
+  try { /* moving level, so you can see the mic is hearing you */
+    r.ctx = new (window.AudioContext || window.webkitAudioContext)(); const a = r.ctx.createAnalyser(); a.fftSize = 1024;
+    r.ctx.createMediaStreamSource(r.stream).connect(a); const buf = new Uint8Array(1024);
+    const loop = () => { a.getByteTimeDomainData(buf); let p = 0; for (const v of buf) p = Math.max(p, Math.abs(v - 128)); $('level').style.transform = 'scaleX(' + Math.min(1, p / 60) + ')'; r.raf = requestAnimationFrame(loop); };
+    loop();
+  } catch (_) {}
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if (rec === r) r.lock = l; else l.release(); }).catch(() => {});
+  ask({ type: 'load' }).catch(() => {}); /* get the speech model ready while you talk */
+}
+function micButtons() { document.querySelectorAll('.mic').forEach(b => { b.disabled = !!rec; }); }
+function stopRec(keep) { const r = rec; if (!r || !r.mr) return; r.keep = keep; if (r.mr.state !== 'inactive') r.mr.stop(); return r.done; }
+$('recStop').onclick = () => stopRec(true);
+$('recCancel').onclick = () => { if (Date.now() - rec.from < 5000 || confirm('Throw this recording away?')) stopRec(false); };
+
+/* The recording is locked and stored before anything else happens to it. */
+async function keepRec(r, blob) {
+  const n = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), who: me.id, k: r.k, slot: r.slot.id, type: blob.type, secs: (Date.now() - r.from) / 1000, at: r.from };
+  try { const box = await seal(me.key, await blob.arrayBuffer()); await idb('audio', 'readwrite', s => s.put(Object.assign({}, n, box))); } catch (e) { console.error(e); }
+  n.blob = blob; notes[n.id] = n; toText(n);
+}
+async function listWaiting() {
+  const who = me, rows = await idb('audio', 'readonly', s => s.getAll());
+  for (const x of rows) if (x.who === who.id && !notes[x.id]) {
+    try { const buf = await open(who.key, x); if (me !== who) return; notes[x.id] = Object.assign({}, x, { blob: new Blob([buf], { type: x.type }), state: 'failed', why: 'A recording is waiting to become text.' }); } catch (_) {}
+  }
+  drawNotes();
+}
+const forget = n => idb('audio', 'readwrite', s => s.delete(n.id));
+function drop(n) { delete notes[n.id]; if (n.url) URL.revokeObjectURL(n.url); drawNotes(); }
+
+function drawNotes() {
+  SLOTS.forEach(s => {
+    const box = $('n-' + s.id); if (!box) return;
+    box.replaceChildren(...Object.values(notes).filter(n => n.k === day && n.slot === s.id).map(n => {
+      const d = el('div', { className: 'note' }), link = (t, f) => el('button', { className: 'link', textContent: t, onclick: f });
+      if (n.state === 'working') { d.append(el('span', { textContent: n.label || 'Turning it into text' }), el('span', { className: 'bar' }, el('i'))); d.querySelector('i').style.transform = 'scaleX(' + (n.part || 0) + ')'; n.dom = d; return d; }
+      n.url = n.url || URL.createObjectURL(n.blob);
+      d.append(el('span', { textContent: n.state === 'done' ? 'Added from ' + clock(n.secs) + ' of audio.' : n.why }), el('audio', { controls: true, src: n.url, preload: 'metadata' }));
+      if (n.state === 'done') d.append(link('Undo', () => undo(n)), link('Hide', () => drop(n)));
+      else d.append(link('Turn it into text', () => toText(n)), link('Save audio', () => save(n.blob, 'journal-' + n.k + (/mp4/.test(n.type) ? '.m4a' : '.webm'))), link('Delete', async () => { if (confirm('Delete this recording?')) { await forget(n); drop(n); } }));
+      return d;
+    }));
+  });
+}
+function progress(n, label, part) {
+  n.label = label; n.part = part;
+  if (n.dom && n.dom.isConnected) { n.dom.firstChild.textContent = label; n.dom.querySelector('i').style.transform = 'scaleX(' + part + ')'; } else drawNotes();
+}
+function undo(n) {
+  const now = (entries[n.k] || {})[n.slot] || '', at = now.lastIndexOf(n.text);
+  if (at < 0) return status('You’ve changed that text since, so delete it by hand.', true);
+  setText(n.k, n.slot, (now.slice(0, at).trimEnd() + now.slice(at + n.text.length))); drawDay(true); saveNow(); drop(n);
+}
+
+/* ---------- speech to text, on this device ---------- */
+const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+let worker, calls = {}, callNo = 0, working = null, model = phone ? 'base' : 'small', line = Promise.resolve();
+function ask(msg, move) {
+  if (!worker) {
+    worker = new Worker('speech.js', { type: 'module' });
+    worker.onmessage = e => {
+      const m = e.data;
+      if (m.type === 'loading') { if (working && m.done < m.total) progress(working, 'Getting the speech tool ready, first time only (' + Math.round(m.done / 1e6) + ' of ' + Math.round(m.total / 1e6) + ' MB)', m.done / m.total); return; }
+      const c = calls[m.id]; delete calls[m.id]; if (c) m.type === 'error' ? c.no(new Error(m.message)) : c.ok(m.text);
+    };
+    worker.onerror = e => { const all = calls; calls = {}; worker.terminate(); worker = null; Object.values(all).forEach(c => c.no(new Error(e.message || 'speech tool stopped'))); };
+  }
+  return new Promise((ok, no) => { const id = ++callNo; calls[id] = { ok, no }; worker.postMessage(Object.assign({ id, which: model }, msg), move || []); });
+}
+async function samples(blob) { /* any audio in, 16 kHz mono out */
+  const ctx = new OfflineAudioContext(1, 16000, 16000), a = await ctx.decodeAudioData(await blob.arrayBuffer());
+  if (a.numberOfChannels === 1) return a.getChannelData(0);
+  const l = a.getChannelData(0), r = a.getChannelData(1), o = new Float32Array(l.length);
+  for (let i = 0; i < o.length; i++) o[i] = (l[i] + r[i]) / 2;
+  return o;
+}
+/* Cut at the quietest moments, 28 seconds at most, and skip silence:
+   the model invents words when it is given nothing to hear. */
+function cut(a) {
+  const F = 800, n = Math.ceil(a.length / F), loud = new Float32Array(n); /* 50 ms steps */
+  for (let i = 0; i < n; i++) { let s = 0, e = Math.min(a.length, (i + 1) * F); for (let j = i * F; j < e; j++) s += a[j] * a[j]; loud[i] = Math.sqrt(s / (e - i * F)); }
+  const order = Array.from(loud).sort((x, y) => x - y), top = order[Math.floor(n * .95)] || 0, floor = Math.max(.0015, Math.min(order[Math.floor(n * .1)] * 2.5, top * .15));
+  const out = []; let i = 0, gap = 0;
+  while (i < n) {
+    if (loud[i] <= floor) { i++; gap++; continue; }
+    let end = i, quiet = 0, j = i;
+    for (; j < n && j - i < 560; j++) { if (loud[j] > floor) { end = j; quiet = 0; } else if (++quiet >= 40) break; }
+    if (j - i >= 560) { let q = i + 360; for (let x = q; x < i + 560; x++) if (loud[x] < loud[q]) q = x; end = q; }
+    if (end - i >= 4) { out.push({ from: Math.max(0, i - 4) * F, to: Math.min(a.length, (end + 5) * F), para: gap >= 40 && out.length > 0 }); gap = 0; }
+    i = end + 1;
+  }
+  return out;
+}
+function tidy(s) {
+  s = s.replace(/\[[^\]]*\]|\((?:[a-z ]*(?:music|silence|noise|laugh|sigh|cough|breath)[a-z ]*)\)/gi, ' ').replace(/\s+/g, ' ').trim();
+  return s.replace(/(\b[^.!?]{3,80}[.!?,]?)(?:\s+\1){3,}/gi, '$1'); /* the model can get stuck repeating */
+}
+function toText(n) { n.state = 'working'; n.label = 'Turning it into text'; n.part = 0; drawNotes(); return line = line.then(() => run(n)); }
+async function run(n) {
+  const who = me; if (!who || who.id !== n.who) return;
+  working = n;
+  try {
+    const a = await samples(n.blob), bits = cut(a); let text = '';
+    try { await ask({ type: 'load' }); }
+    catch (e) { if (model === 'base') throw e; model = 'base'; await ask({ type: 'load' }); }
+    for (let i = 0; i < bits.length; i++) {
+      progress(n, 'Turning it into text', i / bits.length);
+      const piece = a.slice(bits[i].from, bits[i].to), t = tidy(await ask({ type: 'text', audio: piece }, [piece.buffer]));
+      if (t) text += (text ? (bits[i].para && /[.!?]$/.test(text) ? '\n\n' : ' ') : '') + t;
+    }
+    if (me !== who) return;
+    if (!text) throw Object.assign(new Error(), { plain: 'I couldn’t hear any words in that one.' });
+    const had = (entries[n.k] || {})[n.slot] || '';
+    setText(n.k, n.slot, had.trim() ? had.trimEnd() + '\n\n' + text : text);
+    n.text = text; await saveNow(); await forget(n);
+    n.state = 'done'; drawDay(true);
+  } catch (e) {
+    console.error(e); n.state = 'failed';
+    n.why = e.plain || (navigator.onLine === false ? 'You’re offline. The recording is safe.' : 'That didn’t work. The recording is safe.');
+  }
+  finally { working = null; if (me === who) drawNotes(); }
+}
+
+/* ---------- all entries ---------- */
+function showAll(on) {
+  $('dayView').hidden = on; $('all').hidden = !on; $('allBtn').textContent = on ? 'Back to day' : 'All entries';
+  if (!on) { if (me) SLOTS.forEach(s => { const t = $('t-' + s.id); if (t) grow(t); }); return; }
+  const ks = Object.keys(entries).filter(k => filled(k).length).sort().reverse();
+  $('all').replaceChildren(...(ks.length ? ks.map(k => el('section', {}, el('h2', { textContent: longDate(fromYmd(k)) }), ...filled(k).flatMap(s => [
+    el('div', { className: 'lab ' + s.id, textContent: s.name }), el('button', { className: 'entry', textContent: entries[k][s.id].trim(), onclick: () => { goTo(k); scrollTo(0, 0); } })]))) : [el('p', { textContent: 'Nothing written yet.' })]));
+  scrollTo(0, 0);
+}
+$('allBtn').onclick = () => showAll($('all').hidden);
+
+/* ---------- backup ---------- */
+function save(blob, name) { const u = URL.createObjectURL(blob), a = el('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+$('backupBtn').onclick = () => {
+  $('rMsg').textContent = '';
+  $('where').textContent = { on: 'Your journal is saved on this device and synced to your other devices.', off: 'Your journal is saved on this device only.', offline: 'Your journal is saved on this device. It’ll sync when you’re back online.', wrong: 'Your journal is saved on this device, but the synced copy has a different password.', unknown: 'Your journal is saved on this device.' }[sync];
+  $('backup').showModal();
+};
+$('closeBackup').onclick = () => $('backup').close();
+$('save').onclick = async () => save(new Blob([JSON.stringify({ format: 'journal-backup', version: 3, exportedAt: new Date().toISOString(), name: me.name, data: await sealJson(me.key, entries) })], { type: 'application/json' }), 'journal-backup-' + ymd(new Date()) + '.json');
+async function readBackup(f, pw) {
+  const p = JSON.parse(await f.text());
+  if (p.format !== 'journal-backup' || !p.data) throw new Error('kind');
+  if (p.version === 3) return openJson((await keysFor(p.name, pw)).key, p.data);
+  const b = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']); /* the old journal */
+  return openJson(await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: fromB64(p.data.salt), iterations: 250000, hash: 'SHA-256' }, b, { name: 'AES-GCM', length: 256 }, false, ['decrypt']), p.data.entries);
+}
+$('restore').onsubmit = async e => {
+  e.preventDefault(); const m = $('rMsg'), out = (t, bad) => { m.textContent = t; m.className = 'msg' + (bad ? ' bad' : ''); };
+  $('rGo').disabled = true; out('Opening');
+  try {
+    const old = await readBackup($('rFile').files[0], $('rPw').value); let days = 0;
+    for (const k of Object.keys(old)) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(k)) continue; let hit = false;
+      for (const { id } of SLOTS) {
+        const o = typeof old[k][id] === 'string' ? old[k][id] : '', n = (entries[k] || {})[id] || '';
+        if (!o.trim()) continue; const j = n.trim() ? joined(n, o) : o; if (j !== n) { setText(k, id, j); hit = true; }
+      }
+      if (hit) days++;
+    }
+    await saveNow(); drawDay(true); if (!$('all').hidden) showAll(true);
+    $('restore').reset(); out(days ? 'Done. ' + days + (days === 1 ? ' day' : ' days') + ' brought in.' : 'Everything in that file is already here.');
+  } catch (err) { out(err.name === 'OperationError' ? 'That password doesn’t open this file.' : 'That isn’t a journal backup.', true); }
+  finally { $('rGo').disabled = false; }
+};
+
+/* ---------- coming and going ---------- */
+document.addEventListener('visibilitychange', () => {
+  if (!me) return;
+  if (document.hidden) { if (saveTimer) saveNow(); } else { drawCal(); syncNow(); }
+});
+addEventListener('online', () => { if (me) syncNow(); });
+addEventListener('beforeunload', e => { if (rec || saveTimer || working) e.preventDefault(); });
+
+(async () => {
+  try {
+    const k = await get('session');
+    if (k) { const l = await get('j:' + k.id); if (l) { const o = await openJson(k.key, l.box); return enter(k, { entries: o.entries, base: o.base, rev: l.rev, stamp: l.stamp }); } }
+    gate(await get('lastName') || '');
+  } catch (e) { console.error(e); gate(''); }
+})();
+})();
+</script>
+</body>
+</html>
