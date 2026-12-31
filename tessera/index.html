@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB" data-font="inscription" data-paper="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- jpt:gate -->
+<script>(function(){
+  var ok=false;try{ok=localStorage.getItem('jpt_gate_ok')==='1'}catch(e){}
+  if(ok)return;
+  document.documentElement.style.visibility='hidden';
+  var HASH='7c229dcbe1a9abfa9292b1fdd8910b1a16edfbdffcb59c19a218fdbde9c253c9';
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+  function check(pw){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw)).then(function(buf){return hex(buf)===HASH});
+  }
+  function ask(){
+    var pw;try{pw=prompt('Password required')}catch(e){return}
+    if(pw===null)return;
+    check(pw).then(function(match){
+      if(match){try{localStorage.setItem('jpt_gate_ok','1')}catch(e){}document.documentElement.style.visibility=''}
+      else{alert('Incorrect password.');ask()}
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ask)}else{ask()}
+})();</script>
+<!-- /jpt:gate -->
+<title>Tessera, the story of Rome</title>
+<meta name="description" content="The whole history of ancient Rome in nineteen lectures and eighteen lives, told one small stone at a time.">
+<meta name="theme-color" content="#0d2450">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e2ac38' d='M1 1h9v9H1zM22 1h9v9h-9zM1 22h9v9H1zM22 22h9v9h-9z'/%3E%3Cpath fill='%232a5cab' d='M11.500 1h9v9h-9zM1 11.500h9v9H1zM22 11.500h9v9h-9zM11.500 22h9v9h-9z'/%3E%3Cpath fill='%23a2352a' d='M11.500 11.500h9v9h-9z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=6de27769">
+</head>
+<body>
+<div class="bar"><div class="in"><a class="logo" href="#/" aria-label="Tessera, home"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Tessera</span></a>
+<nav aria-label="Main"><a href="#/lectures">Lectures</a><a href="#/lives">Lives</a><a href="#/timeline">Timeline</a></nav>
+<button class="aa" aria-expanded="false" aria-controls="panel" aria-label="Font, text size and page colour">Font</button></div><div class="prog"><i></i></div></div>
+<div class="panel" id="panel" hidden>
+<fieldset><legend>Font</legend><div class="fonts">
+<button data-k="font" data-v="inscription" style="font-family:Cinzel">Inscription</button><button data-k="font" data-v="library" style="font-family:Newsreader">Library</button><button data-k="font" data-v="roman" style="font-family:Marcellus">Roman</button><button data-k="font" data-v="book" style="font-family:Merriweather;font-size:17px">Old book</button><button data-k="font" data-v="clean" style="font-family:Outfit">Clean</button></div></fieldset>
+<fieldset><legend>Text size</legend><div class="row"><button data-k="step" data-v="0.88" aria-label="Small" style="font-size:15px">A</button><button data-k="step" data-v="1" aria-label="Normal" style="font-size:19px">A</button><button data-k="step" data-v="1.15" aria-label="Large" style="font-size:23px">A</button><button data-k="step" data-v="1.35" aria-label="Very large" style="font-size:28px">A</button></div></fieldset>
+<fieldset><legend>Page</legend><div class="row papers"><button data-k="paper" data-v="day">Day</button><button data-k="paper" data-v="plaster">Plaster</button><button data-k="paper" data-v="night">Night</button></div></fieldset></div>
+<main tabindex="-1"></main>
+<footer><div class="wrap"><a href="#/pictures">About the pictures</a></div></footer>
+<script src="data.js?v=f4e5035e"></script><script src="app.js?v=57e422d3"></script>
+</body></html>
